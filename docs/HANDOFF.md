@@ -44,3 +44,11 @@ node tools/preview.mjs
 - **待辦與實機待測**：
   - 待 **GH 發布員**單線建立 `peterkuo/tw-house-closing` 並推送 `main`、啟用 GitHub Pages、投遞 `directory-queue`（帶 `data-region="TW"` 與 `Beta` 標籤）。
   - 上線後補 iOS Safari / Android Chrome 加入主畫面與實機操作驗收；轉正式版前再補齊 5 角色黑盒假人驗貨（Persona QA）並依需求評估是否擴充 18 語系或維持 (A) 類豁免。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T10:10:06.227Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/tw-house-closing（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/tw-house-closing/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs tw-house-closing --sync --queue` 投遞至 `webApps` 待合批收錄。
