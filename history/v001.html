@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Taiwan Home Closing Cost Calculator — itemizes deed tax, stamp duty, agency fee, scrivener, registration, and mortgage setup fees beyond down payment. 100% offline and local.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Taiwan Home Closing Cost · 台灣買房交屋總帳">
+  <meta property="og:description" content="Itemizes Taiwan home-buying closing cashflow beyond down payment: deed tax, stamp duty, agency fee, scrivener, registration, and mortgage setup fees.">
+  <title>Taiwan Home Closing Cost</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-alt: #f0ede4;
+  --ink: #2c382f;
+  --muted: #556158;
+  --accent: #345747;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4ebe5;
+  --line: #dedad0;
+  --radius: 12px;
+  --tap-min: 44px;
+  font: 100%/1.5 system-ui, -apple-system, "Noto Sans TC", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+
+/* Keep the backdrop full-bleed and the header below the upper blur. */
+:root { --top-gap: 40px; }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px); }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 28px; }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+main {
+  width: min(100%, 62rem);
+  min-width: 0;
+  display: grid;
+  gap: 14px;
+}
+
+header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.brand strong {
+  font-size: 1.12rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#version {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.region-pill {
+  font-size: 0.74rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 1px 8px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+button, select, #offline {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  color: inherit;
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, filter 0.12s ease;
+}
+
+button:active { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid #246454; outline-offset: 2px; }
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+#help {
+  font-weight: 600;
+  padding-inline: 0;
+}
+
+.workspace {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+  .result-panel {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.preset-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+.preset-btn {
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 8px 6px;
+  border-radius: 10px;
+  min-height: 44px;
+}
+
+.preset-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 3px #00000014;
+}
+
+.field-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 440px) {
+  .field-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.field-head label {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px 10px;
+  min-height: 44px;
+}
+
+.input-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px #34574724;
+}
+
+.input-wrap input {
+  width: 6.2rem;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: 600 1.08rem/1.3 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: end;
+  padding: 0;
+}
+
+.input-wrap.compact input {
+  width: 5.1rem;
+  font-size: 1rem;
+}
+
+.input-wrap input:focus {
+  outline: none;
+}
+
+.unit {
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chip-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  flex: 1 1 0;
+  min-width: 46px;
+  min-height: 44px;
+  padding: 6px 8px;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.chip.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.advanced-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 4px 14px;
+}
+
+.advanced-panel summary {
+  padding: 10px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.advanced-body {
+  display: grid;
+  gap: 10px;
+  padding: 4px 0 12px;
+  border-top: 1px solid var(--line);
+}
+
+.hint-text {
+  margin: 4px 0 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.fine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 480px) {
+  .fine-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fine-field {
+  display: grid;
+  gap: 4px;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.fine-field .input-wrap {
+  justify-content: space-between;
+}
+
+.fine-field .input-wrap input {
+  width: 100%;
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.eyebrow {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.ratio-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.hero-total {
+  font: 700 clamp(1.85rem, 6vw, 2.55rem)/1.15 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.hero-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cash-summary {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.ledger {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.ledger li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.ledger li:first-child {
+  border-top: 0;
+}
+
+.ledger-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ledger-formula {
+  font-size: 0.79rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.ledger-amount {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-align: end;
+  white-space: nowrap;
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  flex: 1 1 9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  flex: 1 1 8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.btn-ghost {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Help dialog & shared template elements */
+dialog {
+  color: inherit;
+  width: min(92vw, 31rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop { background: #262d294d; }
+dialog form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+h2 { margin: 0; }
+h3 { margin: 1rem 0 0.25rem; font-size: 1rem; }
+p { margin-top: 0.25rem; }
+.guide-block {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.93rem;
+}
+.guide-legal {
+  white-space: pre-line;
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none; }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: 0.92rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: #345747; cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--surface-alt); overflow-wrap: anywhere; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem; }
+#offline { overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--surface-alt); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+#pastVersions a:active { opacity: 0.72; }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 24rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { opacity: 1; }
+#toast.interactive { pointer-events: auto; }
+#toastUndo {
+  min-width: 44px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+#toastUndo[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <strong id="appTitle" data-text="appTitle">TW Home Closing</strong>
+        <div class="meta-row">
+          <small id="version" dir="ltr"></small>
+          <span class="region-pill" data-text="regionBadge">Taiwan Only · TW</span>
+        </div>
+      </div>
+      <div class="header-controls">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel inputs-panel" aria-label="Inputs">
+        <div class="preset-group" role="group" aria-labelledby="presetLabel">
+          <span id="presetLabel" class="sr-only" data-text="presetLabel">Transaction type</span>
+          <button type="button" class="preset-btn" data-mode="resale" data-text="presetResale" aria-pressed="true">Resale</button>
+          <button type="button" class="preset-btn" data-mode="presale" data-text="presetPresale" aria-pressed="false">Pre-sale</button>
+          <button type="button" class="preset-btn" data-mode="fsbo" data-text="presetFsbo" aria-pressed="false">Direct / FSBO</button>
+        </div>
+
+        <div class="field-card">
+          <div class="field-head">
+            <label for="priceInput" data-text="priceLabel">Purchase price</label>
+            <div class="input-wrap">
+              <input id="priceInput" type="number" inputmode="decimal" min="10" max="500000" step="10" value="1500">
+              <span class="unit" data-text="priceUnit">10k TWD</span>
+            </div>
+          </div>
+          <div class="chip-row" role="group" aria-label="Price presets">
+            <button type="button" class="chip" data-target="price" data-val="1000" dir="ltr">1000</button>
+            <button type="button" class="chip" data-target="price" data-val="1500" dir="ltr">1500</button>
+            <button type="button" class="chip" data-target="price" data-val="2000" dir="ltr">2000</button>
+            <button type="button" class="chip" data-target="price" data-val="3000" dir="ltr">3000</button>
+          </div>
+        </div>
+
+        <div class="field-grid-2">
+          <div class="field-card">
+            <div class="field-head">
+              <label for="ltvInput" data-text="ltvLabel">Mortgage LTV</label>
+              <div class="input-wrap compact">
+                <input id="ltvInput" type="number" inputmode="decimal" min="0" max="95" step="5" value="80">
+                <span class="unit" data-text="ltvUnit">%</span>
+              </div>
+            </div>
+            <div class="chip-row" role="group" aria-label="LTV presets">
+              <button type="button" class="chip" data-target="ltv" data-val="0" dir="ltr">0%</button>
+              <button type="button" class="chip" data-target="ltv" data-val="70" dir="ltr">70%</button>
+              <button type="button" class="chip" data-target="ltv" data-val="80" dir="ltr">80%</button>
+              <button type="button" class="chip" data-target="ltv" data-val="85" dir="ltr">85%</button>
+            </div>
+          </div>
+
+          <div class="field-card">
+            <div class="field-head">
+              <label for="agencyInput" data-text="agencyLabel">Buyer agency fee</label>
+              <div class="input-wrap compact">
+                <input id="agencyInput" type="number" inputmode="decimal" min="0" max="6" step="0.5" value="2">
+                <span class="unit" data-text="agencyUnit">%</span>
+              </div>
+            </div>
+            <div class="chip-row" role="group" aria-label="Agency fee presets">
+              <button type="button" class="chip" data-target="agency" data-val="0" dir="ltr">0%</button>
+              <button type="button" class="chip" data-target="agency" data-val="1" dir="ltr">1%</button>
+              <button type="button" class="chip" data-target="agency" data-val="2" dir="ltr">2%</button>
+            </div>
+          </div>
+        </div>
+
+        <details id="advancedPanel" class="advanced-panel">
+          <summary data-text="advancedSummary">Assessed tax values &amp; fee fine-tuning</summary>
+          <div class="advanced-body">
+            <p class="hint-text" data-text="autoAssessedNote"></p>
+            <label class="toggle-row" for="manualAssessedInput">
+              <input id="manualAssessedInput" type="checkbox">
+              <span data-text="manualAssessedLabel">Enter exact tax bill &amp; land values manually</span>
+            </label>
+            <div class="fine-grid">
+              <label class="fine-field">
+                <span data-text="houseAssessedLabel">Assessed house value</span>
+                <div class="input-wrap compact">
+                  <input id="houseWanInput" type="number" inputmode="decimal" min="0" max="500000" step="1">
+                  <span class="unit" data-text="priceUnit">10k TWD</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="landAssessedLabel">Assessed land value</span>
+                <div class="input-wrap compact">
+                  <input id="landWanInput" type="number" inputmode="decimal" min="0" max="500000" step="1">
+                  <span class="unit" data-text="priceUnit">10k TWD</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="declaredLandLabel">Declared land value</span>
+                <div class="input-wrap compact">
+                  <input id="declaredLandWanInput" type="number" inputmode="decimal" min="0" max="500000" step="0.5">
+                  <span class="unit" data-text="priceUnit">10k TWD</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="certCountLabel">Title certificates</span>
+                <div class="input-wrap compact">
+                  <input id="certCountInput" type="number" inputmode="numeric" min="0" max="20" step="1">
+                  <span class="unit" data-text="unitSheets">pcs</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="scrivenerTransferLabel">Scrivener transfer fee</span>
+                <div class="input-wrap compact">
+                  <input id="scrivenerTransferInput" type="number" inputmode="numeric" min="0" max="200000" step="500">
+                  <span class="unit" data-text="unitNtd">TWD</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="scrivenerMortgageLabel">Scrivener mortgage fee</span>
+                <div class="input-wrap compact">
+                  <input id="scrivenerMortgageInput" type="number" inputmode="numeric" min="0" max="200000" step="500">
+                  <span class="unit" data-text="unitNtd">TWD</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="bankFeeLabel">Bank origination fee</span>
+                <div class="input-wrap compact">
+                  <input id="bankFeeInput" type="number" inputmode="numeric" min="0" max="200000" step="500">
+                  <span class="unit" data-text="unitNtd">TWD</span>
+                </div>
+              </label>
+              <label class="fine-field">
+                <span data-text="insuranceLabel">Fire &amp; quake insurance</span>
+                <div class="input-wrap compact">
+                  <input id="insuranceInput" type="number" inputmode="numeric" min="0" max="200000" step="100">
+                  <span class="unit" data-text="unitNtd">TWD</span>
+                </div>
+              </label>
+            </div>
+            <label class="toggle-row" for="escrowInput">
+              <input id="escrowInput" type="checkbox">
+              <span data-text="escrowLabel">Escrow service (buyer 0.03%)</span>
+            </label>
+            <label class="fine-field full-span">
+              <span data-text="otherLabel">Other closing prepayments</span>
+              <div class="input-wrap compact">
+                <input id="otherInput" type="number" inputmode="numeric" min="0" max="5000000" step="1000">
+                <span class="unit" data-text="unitNtd">TWD</span>
+              </div>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel result-panel" aria-label="Closing cashflow result">
+        <div class="hero-card">
+          <div class="hero-top">
+            <span class="eyebrow" data-text="resultEyebrow">Closing cashflow beyond down payment</span>
+            <span id="ratioBadge" class="ratio-badge" dir="ltr">3.28%</span>
+          </div>
+          <output id="closingTotal" class="hero-total" dir="ltr">NT$ 491,703</output>
+          <div class="hero-sub" id="heroSub" dir="ltr">≈ 49.2 萬 · 3.28% of purchase price</div>
+          <div class="cash-summary" id="cashSummary"></div>
+        </div>
+
+        <ul class="ledger" id="ledgerList" aria-label="Itemized breakdown"></ul>
+
+        <div class="action-bar">
+          <button id="copySummary" type="button" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copy breakdown</span>
+          </button>
+          <button id="shareScenario" type="button" class="btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>
+            <span data-text="shareScenario">Share link</span>
+          </button>
+          <button id="resetDefaults" type="button" class="btn-ghost" data-text="resetDefaults">Reset</button>
+        </div>
+
+        <p class="disclaimer" data-text="resultDisclaimer"></p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <section class="guide-block">
+      <h3 data-text="guideSectionTitle">How to use &amp; 2026 Taiwan statutory basis</h3>
+      <p data-text="guideStep1"></p>
+      <p data-text="guideStep2"></p>
+      <h3 data-text="guideLegalTitle">Statutory sources &amp; disclaimer (Taiwan Only)</h3>
+      <p class="guide-legal" data-text="guideLegalBody"></p>
+    </section>
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=tw-house-closing&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" data-text="undoAction" hidden>Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// Class (A) region-locked app (TW): UI provides zh-TW (local) + en (international fallback).
+// All other languages safely fall back to English per webapp-kit/languages.md exemption.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "TW Home Closing",
+    "regionBadge": "Taiwan Only · TW",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "clear": "Clear",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+
+    "presetLabel": "Transaction type",
+    "presetResale": "Resale",
+    "presetPresale": "Pre-sale",
+    "presetFsbo": "Direct / FSBO",
+
+    "priceLabel": "Purchase price",
+    "priceUnit": "10k TWD",
+    "ltvLabel": "Mortgage LTV",
+    "ltvUnit": "%",
+    "agencyLabel": "Buyer agency fee",
+    "agencyUnit": "%",
+
+    "advancedSummary": "Assessed tax values & fee fine-tuning",
+    "autoAssessedNote": "Auto-estimated from price (15% house / 35% land) unless switched to manual.",
+    "manualAssessedLabel": "Enter exact tax bill & land values manually",
+    "houseAssessedLabel": "Assessed house value",
+    "landAssessedLabel": "Assessed land value",
+    "declaredLandLabel": "Declared land value",
+    "scrivenerTransferLabel": "Scrivener transfer fee",
+    "scrivenerMortgageLabel": "Scrivener mortgage fee",
+    "escrowLabel": "Escrow service (buyer 0.03%)",
+    "certCountLabel": "Title certificates (NT$80 ea)",
+    "bankFeeLabel": "Bank origination fee",
+    "insuranceLabel": "Fire & quake insurance (Yr 1)",
+    "otherLabel": "Other closing prepayments",
+    "unitNtd": "TWD",
+    "unitSheets": "pcs",
+
+    "resultEyebrow": "Closing cashflow beyond down payment",
+    "ratioOfPrice": "of purchase price",
+    "approxWanPrefix": "≈",
+    "wanUnit": "0k",
+    "wanDisplayUnit": "×10k TWD",
+    "cashSummaryLabel": "Total cash needed at closing",
+    "downPaymentLabel": "Down payment",
+    "closingCostShort": "Closing fees",
+    "cashAllCash": "All-cash purchase",
+
+    "itemDeedTax": "Deed tax",
+    "itemStampDuty": "Stamp duty",
+    "itemAgencyFee": "Agency fee",
+    "itemScrivener": "Scrivener & escrow",
+    "itemRegistration": "Land registration",
+    "itemMortgage": "Mortgage setup & bank",
+    "itemOther": "Other closing items",
+
+    "formulaDeedTax": "Assessed house {house} × 6%",
+    "formulaStampDuty": "Public deed {deed} × 0.1%",
+    "formulaAgencyFee": "Price {price} × {rate}%",
+    "formulaScrivener": "Transfer {tr} + mortgage {mg} + escrow {es}",
+    "formulaRegistration": "Transfer reg 0.1% ({reg}) + {certs} certs ({certFee})",
+    "formulaMortgageNone": "No mortgage (0% LTV)",
+    "formulaMortgage": "1.2× loan reg 0.1% ({reg}) + cert {cert} + bank/ins {bankIns}",
+    "formulaOther": "Utilities / HOA / tax proration",
+
+    "copySummary": "Copy breakdown",
+    "shareScenario": "Share link",
+    "resetDefaults": "Reset",
+    "copiedToast": "Closing breakdown copied.",
+    "sharedToast": "Share link copied.",
+    "copyFailedToast": "Copy failed. Please select and copy manually.",
+    "resetToast": "Defaults restored.",
+    "undoAction": "Undo",
+    "undoneToast": "Previous values restored.",
+
+    "resultDisclaimer": "Local estimate only; not formal legal or tax advice. Actual amounts depend on official tax/land office assessments and scrivener statements (2026 Taiwan statutory rates: 6% deed tax, 0.1% stamp duty, 0.1% registration fee).",
+
+    "guideSectionTitle": "How to use & 2026 Taiwan statutory basis",
+    "guideStep1": "Enter your purchase price (in 10,000 TWD), mortgage ratio, and buyer agency rate. Preset tabs quickly switch between Resale (2% agency + escrow), Pre-sale (0% agency, no escrow), and Direct/FSBO (0% agency + escrow).",
+    "guideStep2": "Taiwan’s deed tax and stamp duty are calculated on official assessed house/land values—not market price. Expand Assessed tax values & fee fine-tuning to enter exact figures from your tax notice or scrivener quote.",
+    "guideLegalTitle": "Statutory sources & disclaimer (Taiwan Only)",
+    "guideLegalBody": "1. Deed Tax (契稅條例 Art. 3): 6% of assessed house value on purchase.\n2. Stamp Duty (印花稅法 Art. 5 & 7): 0.1% of public deed value (assessed house + assessed land).\n3. Land Registration & Mortgage Setup (土地法 Art. 65 & 76): 0.1% of declared land + assessed house value, NT$80 per certificate; mortgage registration is 0.1% on 1.2× loan amount plus NT$80.\n4. Agency Fee: Ministry of the Interior cap (combined ≤ 6%; buyer typically 0%–2%).\n5. Scrivener, escrow (typically 0.03% buyer share), bank origination, and Year-1 fire/quake insurance are market defaults and fully editable.\n\nDisclaimer: All calculations run 100% locally in your browser with zero data upload. Results are for reference only and do not constitute formal legal, accounting, or tax advice."
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "appTitle": "台灣買房交屋總帳",
+    "regionBadge": "台灣制度專用 · TW",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗",
+    "clear": "清除",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。",
+
+    "presetLabel": "交易型態預設",
+    "presetResale": "中古屋",
+    "presetPresale": "預售屋交屋",
+    "presetFsbo": "屋主自售",
+
+    "priceLabel": "成交總價",
+    "priceUnit": "萬元",
+    "ltvLabel": "貸款成數",
+    "ltvUnit": "%",
+    "agencyLabel": "買方仲介費",
+    "agencyUnit": "%",
+
+    "advancedSummary": "公契現值與各項代書／銀行細項微調",
+    "autoAssessedNote": "預設依成交總價自動估算（房屋評定 15%、土地現值 35%）；拿到稅單可直接切換手動輸入實數。",
+    "manualAssessedLabel": "改用手動輸入房屋評定與土地現值",
+    "houseAssessedLabel": "房屋評定現值",
+    "landAssessedLabel": "土地公告現值",
+    "declaredLandLabel": "土地申報地價",
+    "scrivenerTransferLabel": "移轉登記代書費",
+    "scrivenerMortgageLabel": "抵押設定代書費",
+    "escrowLabel": "履約保證買方分擔（萬分之 3）",
+    "certCountLabel": "買賣權狀張數（每張 80 元）",
+    "bankFeeLabel": "銀行開辦／徵信費",
+    "insuranceLabel": "住宅火險＋地震險（首年）",
+    "otherLabel": "其他預收／分攤雜支",
+    "unitNtd": "元",
+    "unitSheets": "張",
+
+    "resultEyebrow": "自備款以外交屋總花費",
+    "ratioOfPrice": "佔成交總價",
+    "approxWanPrefix": "約",
+    "wanUnit": "萬",
+    "wanDisplayUnit": "萬元",
+    "cashSummaryLabel": "交屋當下應備現金總額",
+    "downPaymentLabel": "頭期自備款",
+    "closingCostShort": "交屋費用",
+    "cashAllCash": "全額現金購屋",
+
+    "itemDeedTax": "契稅",
+    "itemStampDuty": "印花稅",
+    "itemAgencyFee": "仲介服務費",
+    "itemScrivener": "代書與履約保證費",
+    "itemRegistration": "地政移轉登記規費",
+    "itemMortgage": "房貸設定與銀行費用",
+    "itemOther": "其他預收／分攤雜支",
+
+    "formulaDeedTax": "房屋評定 {house} × 6%",
+    "formulaStampDuty": "公契總現值 {deed} × 0.1%",
+    "formulaAgencyFee": "成交總價 {price} × {rate}%",
+    "formulaScrivener": "過戶 {tr}＋設定 {mg}＋履保 {es}",
+    "formulaRegistration": "移轉規費 0.1% ({reg})＋權狀 {certs} 張 ({certFee})",
+    "formulaMortgageNone": "未申請貸款（成數 0%）",
+    "formulaMortgage": "1.2 倍設定費 ({reg})＋書狀 {cert}＋開辦與保險 {bankIns}",
+    "formulaOther": "水電瓦斯外管／管理費預收／稅費分攤",
+
+    "copySummary": "複製交屋明細",
+    "shareScenario": "分享試算連結",
+    "resetDefaults": "重設預設",
+    "copiedToast": "已複製交屋總帳明細",
+    "sharedToast": "已複製分享試算連結",
+    "copyFailedToast": "無法自動複製，請長按或選取明細文字複製",
+    "resetToast": "已重設為預設試算條件",
+    "undoAction": "復原",
+    "undoneToast": "已還原先前試算條件",
+
+    "resultDisclaimer": "僅供本機試算參考，非正式法律／稅務意見；實際金額以稅捐、地政機關核定及代書結算清單為準（依 2026 年現行買賣契稅 6%、印花稅 0.1%、地政規費 0.1% 等常數）。",
+
+    "guideSectionTitle": "使用方式與 2026 年台灣法規常數依據",
+    "guideStep1": "輸入成交總價（萬元）、貸款成數與買方仲介費率；也可直接點選上方「中古屋 / 預售屋交屋 / 屋主自售」一鍵切換常見費率組合。",
+    "guideStep2": "台灣買房的契稅與印花稅並非按市價計算，而是依房屋評定現值與土地公告現值計算。展開「公契現值與各項代書／銀行細項微調」即可填入稅單或代書報價實數。",
+    "guideLegalTitle": "依據法規與免責聲明（僅適用台灣地區）",
+    "guideLegalBody": "1. 契稅（《契稅條例》第 3 條）：買賣契稅按核定契價（通常為房屋評定現值）6% 課徵。\n2. 印花稅（《印花稅法》第 5、7 條）：不動產買賣公契按「房屋評定現值＋土地公告現值」千分之一（0.1%）貼花。\n3. 地政登記與設定規費（《土地法》第 65、76 條）：所有權移轉登記費為申報地價與建物現值千分之一（0.1%），權狀每張 NT$80；抵押權設定登記費常採貸款額 1.2 倍之千分之一（0.1%），他項權利證明書 NT$80。\n4. 仲介服務費：依內政部報酬計收標準上限，買賣合計不得逾 6%，買方實務常見 0%–2%。\n5. 代書費、履約保證（買方常態分擔 0.03%）、銀行開辦費與首年火險地震險屬市場常見估算值，均可於細項微調修改。\n\n免責聲明：本工具 100% 於本機瀏覽器試算、絕不上傳任何數字；僅供本機試算參考，非正式法律、會計或稅務意見。"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.some(part => ['tw', 'hk', 'mo'].includes(part))) return 'zh-TW';
+    return;
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Pure Taiwan home-buying closing cashflow engine (2026 statutory rates).
+// Zero external dependencies; works identically in browser, offline.html, and Node tests.
+
+const PRESETS = Object.freeze({
+  resale: {
+    agencyPct: 2,
+    escrowEnabled: true,
+    scrivenerTransferNtd: 14000,
+    scrivenerMortgageNtd: 5000,
+    bankFeeNtd: 5000,
+    insuranceNtd: 2500,
+    otherNtd: 0
+  },
+  presale: {
+    agencyPct: 0,
+    escrowEnabled: false,
+    scrivenerTransferNtd: 14000,
+    scrivenerMortgageNtd: 5000,
+    bankFeeNtd: 5000,
+    insuranceNtd: 2500,
+    otherNtd: 0
+  },
+  fsbo: {
+    agencyPct: 0,
+    escrowEnabled: true,
+    scrivenerTransferNtd: 14000,
+    scrivenerMortgageNtd: 5000,
+    bankFeeNtd: 5000,
+    insuranceNtd: 2500,
+    otherNtd: 0
+  }
+});
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: 1,
+  mode: 'resale',
+  priceWan: 1500,
+  ltvPct: 80,
+  agencyPct: 2,
+  manualAssessed: false,
+  houseWan: 225,
+  landWan: 525,
+  declaredLandWan: 131.3,
+  escrowEnabled: true,
+  scrivenerTransferNtd: 14000,
+  scrivenerMortgageNtd: 5000,
+  certCount: 2,
+  bankFeeNtd: 5000,
+  insuranceNtd: 2500,
+  otherNtd: 0
+});
+
+function clampNum(value, min, max, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+function round1(n) {
+  return Math.round(n * 10) / 10;
+}
+
+function estimateAssessedFromPrice(priceWan) {
+  const houseWan = round1(priceWan * 0.15);
+  const landWan = round1(priceWan * 0.35);
+  const declaredLandWan = round1(landWan * 0.25);
+  return { houseWan, landWan, declaredLandWan };
+}
+
+function sanitizeState(raw) {
+  const input = raw && typeof raw === 'object' ? raw : {};
+  const mode = Object.hasOwn(PRESETS, input.mode) ? input.mode : DEFAULT_STATE.mode;
+  const priceWan = clampNum(input.priceWan, 10, 500000, DEFAULT_STATE.priceWan);
+  const ltvPct = clampNum(input.ltvPct, 0, 95, DEFAULT_STATE.ltvPct);
+  const agencyPct = clampNum(input.agencyPct, 0, 6, PRESETS[mode].agencyPct);
+  const manualAssessed = Boolean(input.manualAssessed);
+  const est = estimateAssessedFromPrice(priceWan);
+  const houseWan = manualAssessed ? clampNum(input.houseWan, 0, priceWan * 2, est.houseWan) : est.houseWan;
+  const landWan = manualAssessed ? clampNum(input.landWan, 0, priceWan * 2, est.landWan) : est.landWan;
+  const declaredLandWan = manualAssessed
+    ? clampNum(input.declaredLandWan, 0, Math.max(landWan * 2, priceWan), est.declaredLandWan)
+    : est.declaredLandWan;
+
+  return {
+    schemaVersion: 1,
+    mode,
+    priceWan,
+    ltvPct,
+    agencyPct,
+    manualAssessed,
+    houseWan,
+    landWan,
+    declaredLandWan,
+    escrowEnabled: typeof input.escrowEnabled === 'boolean' ? input.escrowEnabled : PRESETS[mode].escrowEnabled,
+    scrivenerTransferNtd: Math.round(clampNum(input.scrivenerTransferNtd, 0, 200000, DEFAULT_STATE.scrivenerTransferNtd)),
+    scrivenerMortgageNtd: Math.round(clampNum(input.scrivenerMortgageNtd, 0, 200000, DEFAULT_STATE.scrivenerMortgageNtd)),
+    certCount: Math.round(clampNum(input.certCount, 0, 20, DEFAULT_STATE.certCount)),
+    bankFeeNtd: Math.round(clampNum(input.bankFeeNtd, 0, 200000, DEFAULT_STATE.bankFeeNtd)),
+    insuranceNtd: Math.round(clampNum(input.insuranceNtd, 0, 200000, DEFAULT_STATE.insuranceNtd)),
+    otherNtd: Math.round(clampNum(input.otherNtd, 0, 5000000, DEFAULT_STATE.otherNtd))
+  };
+}
+
+function calculateClosing(inputState) {
+  const s = sanitizeState(inputState);
+  const priceNtd = Math.round(s.priceWan * 10000);
+  const loanNtd = Math.round(priceNtd * (s.ltvPct / 100));
+  const downPaymentNtd = Math.max(0, priceNtd - loanNtd);
+
+  const houseNtd = Math.round(s.houseWan * 10000);
+  const landNtd = Math.round(s.landWan * 10000);
+  const declaredLandNtd = Math.round(s.declaredLandWan * 10000);
+  const hasMortgage = loanNtd > 0;
+
+  // 1. 契稅 (Deed tax): 6% of assessed house value (《契稅條例》第 3 條)
+  const deedTaxNtd = Math.round(houseNtd * 0.06);
+
+  // 2. 印花稅 (Stamp duty): 0.1% of public deed value = house + land (《印花稅法》第 5、7 條)
+  const deedBaseNtd = houseNtd + landNtd;
+  const stampDutyNtd = Math.round(deedBaseNtd * 0.001);
+
+  // 3. 仲介服務費 (Agency fee): purchase price * buyer rate
+  const agencyFeeNtd = Math.round(priceNtd * (s.agencyPct / 100));
+
+  // 4. 代書與履約保證費 (Scrivener + optional 0.03% buyer-half escrow)
+  const scrivenerMortgageApplied = hasMortgage ? s.scrivenerMortgageNtd : 0;
+  const escrowFeeNtd = s.escrowEnabled ? Math.round(priceNtd * 0.0003) : 0;
+  const scrivenerTotalNtd = s.scrivenerTransferNtd + scrivenerMortgageApplied + escrowFeeNtd;
+
+  // 5. 地政移轉登記規費 (Registration): 0.1% of (declared land + assessed house) + NT$80/certificate
+  const transferRegFeeNtd = Math.round((declaredLandNtd + houseNtd) * 0.001);
+  const certFeeNtd = s.certCount * 80;
+  const registrationTotalNtd = transferRegFeeNtd + certFeeNtd;
+
+  // 6. 房貸設定與銀行開辦相關費用 (Mortgage setup: 1.2x loan * 0.1% + NT$80 + bank + insurance)
+  const mortgageRegisteredNtd = hasMortgage ? Math.round(loanNtd * 1.2) : 0;
+  const mortgageRegFeeNtd = hasMortgage ? Math.round(mortgageRegisteredNtd * 0.001) : 0;
+  const mortgageCertFeeNtd = hasMortgage ? 80 : 0;
+  const bankFeeApplied = hasMortgage ? s.bankFeeNtd : 0;
+  const insuranceApplied = hasMortgage ? s.insuranceNtd : 0;
+  const mortgageTotalNtd = mortgageRegFeeNtd + mortgageCertFeeNtd + bankFeeApplied + insuranceApplied;
+
+  // 7. 其他交屋預收／分攤雜支 (Optional other closing items)
+  const otherNtd = s.otherNtd;
+
+  const closingTotalNtd =
+    deedTaxNtd +
+    stampDutyNtd +
+    agencyFeeNtd +
+    scrivenerTotalNtd +
+    registrationTotalNtd +
+    mortgageTotalNtd +
+    otherNtd;
+
+  const totalCashNeededNtd = downPaymentNtd + closingTotalNtd;
+  const priceRatioPct = priceNtd > 0 ? (closingTotalNtd / priceNtd) * 100 : 0;
+
+  return {
+    state: s,
+    priceNtd,
+    loanNtd,
+    downPaymentNtd,
+    houseNtd,
+    landNtd,
+    declaredLandNtd,
+    deedBaseNtd,
+    hasMortgage,
+    mortgageRegisteredNtd,
+    items: {
+      deedTaxNtd,
+      stampDutyNtd,
+      agencyFeeNtd,
+      scrivenerTotalNtd,
+      scrivenerTransferNtd: s.scrivenerTransferNtd,
+      scrivenerMortgageApplied,
+      escrowFeeNtd,
+      registrationTotalNtd,
+      transferRegFeeNtd,
+      certFeeNtd,
+      mortgageTotalNtd,
+      mortgageRegFeeNtd,
+      mortgageCertFeeNtd,
+      bankFeeApplied,
+      insuranceApplied,
+      otherNtd
+    },
+    closingTotalNtd,
+    totalCashNeededNtd,
+    priceRatioPct
+  };
+}
+
+function encodeStateHash(state) {
+  const s = sanitizeState(state);
+  const p = new URLSearchParams();
+  p.set('mode', s.mode);
+  p.set('price', String(s.priceWan));
+  p.set('ltv', String(s.ltvPct));
+  p.set('agency', String(s.agencyPct));
+  if (s.manualAssessed) {
+    p.set('manual', '1');
+    p.set('house', String(s.houseWan));
+    p.set('land', String(s.landWan));
+    p.set('decl', String(s.declaredLandWan));
+  }
+  if (!s.escrowEnabled) p.set('escrow', '0');
+  if (s.scrivenerTransferNtd !== DEFAULT_STATE.scrivenerTransferNtd) p.set('scrt', String(s.scrivenerTransferNtd));
+  if (s.scrivenerMortgageNtd !== DEFAULT_STATE.scrivenerMortgageNtd) p.set('scrm', String(s.scrivenerMortgageNtd));
+  if (s.certCount !== DEFAULT_STATE.certCount) p.set('certs', String(s.certCount));
+  if (s.bankFeeNtd !== DEFAULT_STATE.bankFeeNtd) p.set('bank', String(s.bankFeeNtd));
+  if (s.insuranceNtd !== DEFAULT_STATE.insuranceNtd) p.set('ins', String(s.insuranceNtd));
+  if (s.otherNtd > 0) p.set('other', String(s.otherNtd));
+  return '#' + p.toString();
+}
+
+function parseStateHash(hashStr) {
+  if (typeof hashStr !== 'string' || !hashStr.startsWith('#') || hashStr.length < 2) return null;
+  const p = new URLSearchParams(hashStr.slice(1));
+  const mode = p.get('mode');
+  const hasAny = ['mode', 'price', 'ltv', 'agency', 'manual', 'house', 'land', 'decl', 'escrow', 'scrt', 'scrm', 'certs', 'bank', 'ins', 'other']
+    .some(k => p.has(k));
+  if (!hasAny) return null;
+  const preset = Object.hasOwn(PRESETS, mode) ? PRESETS[mode] : PRESETS.resale;
+  const patch = {
+    mode: Object.hasOwn(PRESETS, mode) ? mode : DEFAULT_STATE.mode,
+    priceWan: p.get('price') ?? DEFAULT_STATE.priceWan,
+    ltvPct: p.get('ltv') ?? DEFAULT_STATE.ltvPct,
+    agencyPct: p.get('agency') ?? preset.agencyPct,
+    manualAssessed: p.get('manual') === '1',
+    houseWan: p.get('house'),
+    landWan: p.get('land'),
+    declaredLandWan: p.get('decl'),
+    escrowEnabled: p.has('escrow') ? p.get('escrow') !== '0' : preset.escrowEnabled,
+    scrivenerTransferNtd: p.get('scrt') ?? DEFAULT_STATE.scrivenerTransferNtd,
+    scrivenerMortgageNtd: p.get('scrm') ?? DEFAULT_STATE.scrivenerMortgageNtd,
+    certCount: p.get('certs') ?? DEFAULT_STATE.certCount,
+    bankFeeNtd: p.get('bank') ?? DEFAULT_STATE.bankFeeNtd,
+    insuranceNtd: p.get('ins') ?? DEFAULT_STATE.insuranceNtd,
+    otherNtd: p.get('other') ?? 0
+  };
+  return sanitizeState(patch);
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    PRESETS,
+    DEFAULT_STATE,
+    estimateAssessedFromPrice,
+    sanitizeState,
+    calculateClosing,
+    encodeStateHash,
+    parseStateHash
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'tw-house-closing.language';
+const stateStorageKey = 'tw-house-closing.state.v1';
+
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const toastUndo = el('toastUndo');
+
+let toastTimer = 0;
+let undoSnapshot = null;
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  toast.classList.remove('show', 'interactive');
+  toastUndo.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function showToast(message, durationMs = 1800, withUndo = false) {
+  if (!toast || !toastText) return;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  toastUndo.hidden = !withUndo;
+  toast.classList.toggle('interactive', Boolean(withUndo));
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => hideToast(), durationMs);
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:tw-house-closing:v001:' + langStorageKey)); } catch {}
+
+el('version').textContent = RELEASE + ' · Beta by TaiOne';
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function activeLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function formatNtd(amount) {
+  return 'NT$ ' + Math.round(amount).toLocaleString('en-US');
+}
+
+function formatWan(amountNtd, t) {
+  const wan = amountNtd / 10000;
+  const rounded = Math.abs(wan) >= 100 ? Math.round(wan).toLocaleString('en-US') : wan.toFixed(1);
+  return rounded + ' ' + t.wanUnit;
+}
+
+function fillTemplate(tpl, vars) {
+  return String(tpl || '').replace(/\{([^{}\s]+)\}/g, (_, k) => (vars[k] ?? ''));
+}
+
+function loadInitialState() {
+  const hashParsed = parseStateHash(location.hash);
+  if (hashParsed) return hashParsed;
+  try {
+    const raw = localStorage.getItem('archive:tw-house-closing:v001:' + stateStorageKey);
+    if (raw) return sanitizeState(JSON.parse(raw));
+  } catch {}
+  return sanitizeState(DEFAULT_STATE);
+}
+
+let state = loadInitialState();
+
+function persistState() {
+  try {
+    localStorage.setItem('archive:tw-house-closing:v001:' + stateStorageKey, JSON.stringify(state));
+  } catch {}
+}
+
+function syncInputsFromState() {
+  el('priceInput').value = String(state.priceWan);
+  el('ltvInput').value = String(state.ltvPct);
+  el('agencyInput').value = String(state.agencyPct);
+  el('manualAssessedInput').checked = state.manualAssessed;
+  el('houseWanInput').value = String(state.houseWan);
+  el('landWanInput').value = String(state.landWan);
+  el('declaredLandWanInput').value = String(state.declaredLandWan);
+  el('houseWanInput').disabled = !state.manualAssessed;
+  el('landWanInput').disabled = !state.manualAssessed;
+  el('declaredLandWanInput').disabled = !state.manualAssessed;
+  el('scrivenerTransferInput').value = String(state.scrivenerTransferNtd);
+  el('scrivenerMortgageInput').value = String(state.scrivenerMortgageNtd);
+  el('escrowInput').checked = state.escrowEnabled;
+  el('certCountInput').value = String(state.certCount);
+  el('bankFeeInput').value = String(state.bankFeeNtd);
+  el('insuranceInput').value = String(state.insuranceNtd);
+  el('otherInput').value = String(state.otherNtd);
+
+  for (const btn of document.querySelectorAll('.preset-btn')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.mode));
+  }
+  for (const chip of document.querySelectorAll('.chip')) {
+    const target = chip.dataset.target;
+    const val = Number(chip.dataset.val);
+    const current = target === 'price' ? state.priceWan : target === 'ltv' ? state.ltvPct : state.agencyPct;
+    chip.classList.toggle('active', current === val);
+  }
+}
+
+function renderResult() {
+  const code = activeLang();
+  const t = messages[code];
+  const res = calculateClosing(state);
+  const { items } = res;
+
+  el('closingTotal').textContent = formatNtd(res.closingTotalNtd);
+  const ratioStr = res.priceRatioPct.toFixed(2) + '%';
+  el('ratioBadge').textContent = ratioStr;
+  el('heroSub').textContent = `${t.approxWanPrefix} ${formatWan(res.closingTotalNtd, t)} · ${ratioStr} ${t.ratioOfPrice}`;
+
+  if (res.loanNtd > 0) {
+    el('cashSummary').textContent =
+      `${t.cashSummaryLabel}: ${t.downPaymentLabel} ${formatWan(res.downPaymentNtd, t)} + ${t.closingCostShort} ${formatWan(res.closingTotalNtd, t)} = ${formatWan(res.totalCashNeededNtd, t)}`;
+  } else {
+    el('cashSummary').textContent =
+      `${t.cashSummaryLabel}: ${t.cashAllCash} ${formatWan(res.downPaymentNtd, t)} + ${t.closingCostShort} ${formatWan(res.closingTotalNtd, t)} = ${formatWan(res.totalCashNeededNtd, t)}`;
+  }
+
+  const rows = [
+    {
+      title: t.itemDeedTax,
+      formula: fillTemplate(t.formulaDeedTax, { house: formatWan(res.houseNtd, t) }),
+      amount: items.deedTaxNtd
+    },
+    {
+      title: t.itemStampDuty,
+      formula: fillTemplate(t.formulaStampDuty, { deed: formatWan(res.deedBaseNtd, t) }),
+      amount: items.stampDutyNtd
+    },
+    {
+      title: t.itemAgencyFee,
+      formula: fillTemplate(t.formulaAgencyFee, { price: formatWan(res.priceNtd, t), rate: res.state.agencyPct }),
+      amount: items.agencyFeeNtd
+    },
+    {
+      title: t.itemScrivener,
+      formula: fillTemplate(t.formulaScrivener, {
+        tr: formatNtd(items.scrivenerTransferNtd),
+        mg: formatNtd(items.scrivenerMortgageApplied),
+        es: formatNtd(items.escrowFeeNtd)
+      }),
+      amount: items.scrivenerTotalNtd
+    },
+    {
+      title: t.itemRegistration,
+      formula: fillTemplate(t.formulaRegistration, {
+        reg: formatNtd(items.transferRegFeeNtd),
+        certs: res.state.certCount,
+        certFee: formatNtd(items.certFeeNtd)
+      }),
+      amount: items.registrationTotalNtd
+    },
+    {
+      title: t.itemMortgage,
+      formula: res.hasMortgage
+        ? fillTemplate(t.formulaMortgage, {
+            reg: formatNtd(items.mortgageRegFeeNtd),
+            cert: formatNtd(items.mortgageCertFeeNtd),
+            bankIns: formatNtd(items.bankFeeApplied + items.insuranceApplied)
+          })
+        : t.formulaMortgageNone,
+      amount: items.mortgageTotalNtd
+    }
+  ];
+
+  if (items.otherNtd > 0) {
+    rows.push({
+      title: t.itemOther,
+      formula: t.formulaOther,
+      amount: items.otherNtd
+    });
+  }
+
+  const list = el('ledgerList');
+  list.replaceChildren();
+  for (const r of rows) {
+    const li = document.createElement('li');
+    const title = document.createElement('span');
+    title.className = 'ledger-title';
+    title.textContent = r.title;
+    const formula = document.createElement('span');
+    formula.className = 'ledger-formula';
+    formula.textContent = r.formula;
+    const amount = document.createElement('span');
+    amount.className = 'ledger-amount';
+    amount.dir = 'ltr';
+    amount.textContent = formatNtd(r.amount);
+    li.append(title, formula, amount);
+    list.append(li);
+  }
+}
+
+function updateState(patch) {
+  state = sanitizeState({ ...state, ...patch });
+  syncInputsFromState();
+  renderResult();
+  persistState();
+}
+
+function translate() {
+  const code = activeLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'tw-house-closing', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  renderResult();
+}
+
+function buildShareSummaryText() {
+  const code = activeLang();
+  const t = messages[code];
+  const res = calculateClosing(state);
+  const { items } = res;
+  const lines = [
+    `${t.appTitle} (${t.regionBadge})`,
+    `${t.priceLabel}: ${res.state.priceWan} ${t.priceUnit} | ${t.ltvLabel}: ${res.state.ltvPct}% | ${t.agencyLabel}: ${res.state.agencyPct}%`,
+    `${t.resultEyebrow}: ${formatNtd(res.closingTotalNtd)} (${t.approxWanPrefix} ${formatWan(res.closingTotalNtd, t)}, ${res.priceRatioPct.toFixed(2)}%)`,
+    `- ${t.itemDeedTax}: ${formatNtd(items.deedTaxNtd)}`,
+    `- ${t.itemStampDuty}: ${formatNtd(items.stampDutyNtd)}`,
+    `- ${t.itemAgencyFee}: ${formatNtd(items.agencyFeeNtd)}`,
+    `- ${t.itemScrivener}: ${formatNtd(items.scrivenerTotalNtd)}`,
+    `- ${t.itemRegistration}: ${formatNtd(items.registrationTotalNtd)}`,
+    `- ${t.itemMortgage}: ${formatNtd(items.mortgageTotalNtd)}`
+  ];
+  if (items.otherNtd > 0) lines.push(`- ${t.itemOther}: ${formatNtd(items.otherNtd)}`);
+  lines.push(`${t.cashSummaryLabel}: ${formatWan(res.totalCashNeededNtd, t)}`);
+  lines.push(t.resultDisclaimer);
+  return lines.join('\n');
+}
+
+function buildShareUrl() {
+  const hash = encodeStateHash(state);
+  const base = location.protocol === 'file:'
+    ? 'https://peterkuo.github.io/tw-house-closing/'
+    : location.origin + location.pathname;
+  return base + hash;
+}
+
+async function copyText(text, successMsg) {
+  const t = messages[activeLang()];
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+      return true;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    if (ok) {
+      showToast(successMsg);
+      return true;
+    }
+  } catch {}
+  showToast(t.copyFailedToast, 2600);
+  return false;
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:tw-house-closing:v001:' + langStorageKey, choice);
+    else localStorage.removeItem('archive:tw-house-closing:v001:' + langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+window.addEventListener('hashchange', () => {
+  const parsed = parseStateHash(location.hash);
+  if (parsed) {
+    state = parsed;
+    syncInputsFromState();
+    renderResult();
+    persistState();
+  }
+});
+
+el('help').onclick = () => dialog.showModal();
+
+// Preset buttons
+for (const btn of document.querySelectorAll('.preset-btn')) {
+  btn.onclick = () => {
+    const mode = btn.dataset.mode;
+    const preset = PRESETS[mode];
+    if (!preset) return;
+    updateState({
+      mode,
+      agencyPct: preset.agencyPct,
+      escrowEnabled: preset.escrowEnabled
+    });
+  };
+}
+
+// Quick chips
+for (const chip of document.querySelectorAll('.chip')) {
+  chip.onclick = () => {
+    const val = Number(chip.dataset.val);
+    if (chip.dataset.target === 'price') updateState({ priceWan: val });
+    else if (chip.dataset.target === 'ltv') updateState({ ltvPct: val });
+    else if (chip.dataset.target === 'agency') updateState({ agencyPct: val });
+  };
+}
+
+// Core & fine-tuning numeric inputs
+el('priceInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ priceWan: v });
+};
+el('ltvInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ ltvPct: v });
+};
+el('agencyInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ agencyPct: v });
+};
+
+el('manualAssessedInput').onchange = e => {
+  updateState({ manualAssessed: e.target.checked });
+};
+el('houseWanInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ manualAssessed: true, houseWan: v });
+};
+el('landWanInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ manualAssessed: true, landWan: v });
+};
+el('declaredLandWanInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ manualAssessed: true, declaredLandWan: v });
+};
+
+el('scrivenerTransferInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ scrivenerTransferNtd: v });
+};
+el('scrivenerMortgageInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ scrivenerMortgageNtd: v });
+};
+el('escrowInput').onchange = e => {
+  updateState({ escrowEnabled: e.target.checked });
+};
+el('certCountInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ certCount: v });
+};
+el('bankFeeInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ bankFeeNtd: v });
+};
+el('insuranceInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ insuranceNtd: v });
+};
+el('otherInput').oninput = e => {
+  const v = Number(e.target.value);
+  if (Number.isFinite(v) && v >= 0) updateState({ otherNtd: v });
+};
+
+el('copySummary').onclick = () => {
+  const t = messages[activeLang()];
+  copyText(buildShareSummaryText(), t.copiedToast);
+};
+
+el('shareScenario').onclick = async () => {
+  const t = messages[activeLang()];
+  const url = buildShareUrl();
+  const text = buildShareSummaryText();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t.appTitle, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyText(text + '\n' + url, t.sharedToast);
+};
+
+el('resetDefaults').onclick = () => {
+  const t = messages[activeLang()];
+  undoSnapshot = { ...state };
+  state = sanitizeState(DEFAULT_STATE);
+  syncInputsFromState();
+  renderResult();
+  persistState();
+  if (location.protocol !== 'file:' && location.hash) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  showToast(t.resetToast, 4000, true);
+};
+
+toastUndo.onclick = () => {
+  if (!undoSnapshot) return;
+  const t = messages[activeLang()];
+  state = sanitizeState(undoSnapshot);
+  undoSnapshot = null;
+  syncInputsFromState();
+  renderResult();
+  persistState();
+  showToast(t.undoneToast, 1800, false);
+};
+
+syncInputsFromState();
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'tw-house-closing-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown',event=>{
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey===event.metaKey || event.key.toLowerCase()!=='s') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>
