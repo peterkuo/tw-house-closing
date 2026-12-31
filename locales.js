@@ -107,7 +107,8 @@ const messages = {
     "guideStep1": "Enter your purchase price (in 10,000 TWD), mortgage ratio, and buyer agency rate. Preset tabs quickly switch between Resale (2% agency + escrow), Pre-sale (0% agency, no escrow), and Direct/FSBO (0% agency + escrow).",
     "guideStep2": "Taiwan’s deed tax and stamp duty are calculated on official assessed house/land values—not market price. Expand Assessed tax values & fee fine-tuning to enter exact figures from your tax notice or scrivener quote.",
     "guideLegalTitle": "Statutory sources & disclaimer (Taiwan Only)",
-    "guideLegalBody": "1. Deed Tax (契稅條例 Art. 3): 6% of assessed house value on purchase.\n2. Stamp Duty (印花稅法 Art. 5 & 7): 0.1% of public deed value (assessed house + assessed land).\n3. Land Registration & Mortgage Setup (土地法 Art. 65 & 76): 0.1% of declared land + assessed house value, NT$80 per certificate; mortgage registration is 0.1% on 1.2× loan amount plus NT$80.\n4. Agency Fee: Ministry of the Interior cap (combined ≤ 6%; buyer typically 0%–2%).\n5. Scrivener, escrow (typically 0.03% buyer share), bank origination, and Year-1 fire/quake insurance are market defaults and fully editable.\n\nDisclaimer: All calculations run 100% locally in your browser with zero data upload. Results are for reference only and do not constitute formal legal, accounting, or tax advice."
+    "guideLegalBody": "1. Deed Tax (契稅條例 Art. 3): 6% of assessed house value on purchase.\n2. Stamp Duty (印花稅法 Art. 5 & 7): 0.1% of public deed value (assessed house + assessed land).\n3. Land Registration & Mortgage Setup (土地法 Art. 65 & 76): 0.1% of declared land + assessed house value, NT$80 per certificate; mortgage registration is 0.1% on 1.2× loan amount plus NT$80.\n4. Agency Fee: Ministry of the Interior cap (combined ≤ 6%; buyer typically 0%–2%).\n5. Scrivener, escrow (typically 0.03% buyer share), bank origination, and Year-1 fire/quake insurance are market defaults and fully editable.\n\nDisclaimer: All calculations run 100% locally in your browser with zero data upload. Results are for reference only and do not constitute formal legal, accounting, or tax advice.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -213,7 +214,8 @@ const messages = {
     "guideStep1": "輸入成交總價（萬元）、貸款成數與買方仲介費率；也可直接點選上方「中古屋 / 預售屋交屋 / 屋主自售」一鍵切換常見費率組合。",
     "guideStep2": "台灣買房的契稅與印花稅並非按市價計算，而是依房屋評定現值與土地公告現值計算。展開「公契現值與各項代書／銀行細項微調」即可填入稅單或代書報價實數。",
     "guideLegalTitle": "依據法規與免責聲明（僅適用台灣地區）",
-    "guideLegalBody": "1. 契稅（《契稅條例》第 3 條）：買賣契稅按核定契價（通常為房屋評定現值）6% 課徵。\n2. 印花稅（《印花稅法》第 5、7 條）：不動產買賣公契按「房屋評定現值＋土地公告現值」千分之一（0.1%）貼花。\n3. 地政登記與設定規費（《土地法》第 65、76 條）：所有權移轉登記費為申報地價與建物現值千分之一（0.1%），權狀每張 NT$80；抵押權設定登記費常採貸款額 1.2 倍之千分之一（0.1%），他項權利證明書 NT$80。\n4. 仲介服務費：依內政部報酬計收標準上限，買賣合計不得逾 6%，買方實務常見 0%–2%。\n5. 代書費、履約保證（買方常態分擔 0.03%）、銀行開辦費與首年火險地震險屬市場常見估算值，均可於細項微調修改。\n\n免責聲明：本工具 100% 於本機瀏覽器試算、絕不上傳任何數字；僅供本機試算參考，非正式法律、會計或稅務意見。"
+    "guideLegalBody": "1. 契稅（《契稅條例》第 3 條）：買賣契稅按核定契價（通常為房屋評定現值）6% 課徵。\n2. 印花稅（《印花稅法》第 5、7 條）：不動產買賣公契按「房屋評定現值＋土地公告現值」千分之一（0.1%）貼花。\n3. 地政登記與設定規費（《土地法》第 65、76 條）：所有權移轉登記費為申報地價與建物現值千分之一（0.1%），權狀每張 NT$80；抵押權設定登記費常採貸款額 1.2 倍之千分之一（0.1%），他項權利證明書 NT$80。\n4. 仲介服務費：依內政部報酬計收標準上限，買賣合計不得逾 6%，買方實務常見 0%–2%。\n5. 代書費、履約保證（買方常態分擔 0.03%）、銀行開辦費與首年火險地震險屬市場常見估算值，均可於細項微調修改。\n\n免責聲明：本工具 100% 於本機瀏覽器試算、絕不上傳任何數字；僅供本機試算參考，非正式法律、會計或稅務意見。",
+    "shareApp": "分享這個 App"
   }
 };
 
