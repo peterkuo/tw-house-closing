@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v004",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "台灣 2026 年買房交屋總帳（契稅條例 6%、印花稅法 0.1% 無條件捨去、土地法移轉與 1.2 倍抵押權設定規費 0.1%、不動產經紀業仲介費合計 6% 上限與代書／履保費）之桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵盤、手機觸控、zh-TW／en 切換與離線保存",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "tw-house-closing-2026",
+      "name": "台灣 2026 年買房交屋費用（契稅、印花稅、地政規費、抵押權設定費、仲介費與自備現金總額）即時試算、情境預設、CSV 匯出與 A4 列印",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [
+              360,
+              740
+            ],
+            "sample": [
+              390,
+              844
+            ],
+            "max": [
+              1024,
+              1366
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "觸控目標 ≥ 44px，首屏即見 3 項核心 KPI 指標（交屋總花費、法定稅費規費、買方仲介費）與完整明細",
+          "fallback": "保留完整欄位輸入、四組交易型態預設與純文字複製區",
+          "reason": "行動裝置現場看屋快速估算買房交屋自備款以外之各項稅費與總現金需求"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [
+              740,
+              360
+            ],
+            "sample": [
+              844,
+              390
+            ],
+            "max": [
+              1366,
+              1024
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "橫向檢視後無水平捲軸或遮擋，所有互動熱區 ≥ 36px",
+          "fallback": "保留垂直捲動與完整輸入對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [
+              640,
+              480
+            ],
+            "sample": [
+              1280,
+              800
+            ],
+            "max": [
+              1920,
+              1080
+            ]
+          },
+          "dpr": [
+            1
+          ],
+          "minimum": "1280×800 左欄輸入右欄結果一屏收斂，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對契稅、印花稅、地政設定規費與代書清單，支援 CSV 匯出與 A4 列印存檔"
+        }
+      ]
+    }
+  ]
+}

@@ -1,260 +1,247 @@
 <!doctype html>
-<html lang="zh-TW">
+<html lang="zh-TW" data-region="TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Taiwan Home Closing Cost Calculator — itemizes deed tax, stamp duty, agency fee, scrivener, registration, and mortgage setup fees beyond down payment. 100% offline and local.">
+  <meta name="theme-color" content="#345747">
+  <meta name="description" content="台灣 2026 買房交屋總帳離線試算器（契稅條例 6%、印花稅法 0.1% 無條件捨去、土地法移轉與 1.2 倍抵押權設定規費 0.1%、不動產經紀業仲介費合計 6% 上限）：完整拆解自備款以外交屋花費與應備現金總額。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Taiwan Home Closing Cost · 台灣買房交屋總帳">
-  <meta property="og:description" content="Itemizes Taiwan home-buying closing cashflow beyond down payment: deed tax, stamp duty, agency fee, scrivener, registration, and mortgage setup fees.">
-  <title>Taiwan Home Closing Cost</title>
+  <meta property="og:title" content="台灣買房交屋總帳試算器 (2026)">
+  <meta property="og:description" content="2026 台灣買房交屋費用即時離線試算：買賣契稅 6%、公契印花稅 0.1% 無條件捨去、1.2 倍房貸設定規費、買方仲介費與法定 6% 上限、代書履保與應備現金。">
+  <title>台灣買房交屋總帳試算器 (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
-  <script defer src="./calculator.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
-  <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
+  <a class="skip-link" href="#main" data-text="skipToMain">跳至試算表單</a>
+  <main id="main">
+    <header class="topbar">
       <div class="brand">
-        <strong id="appTitle" data-text="appTitle">TW Home Closing</strong>
-        <div class="meta-row">
-          <small id="version" dir="ltr"></small>
-          <span class="region-pill" data-text="regionBadge">Taiwan Only · TW</span>
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M5.5 11.5L12 6l6.5 5.5M7.5 10.5V18h9v-7.5M10 13.5h4M10 16h3" fill="none"></path>
+          </svg>
+          <strong data-text="appName">台灣買房交屋總帳</strong>
         </div>
+        <span class="sub" data-text="appSub">2026 · 契稅6% · 印花稅0.1%無條件捨去 · 1.2倍抵押設定0.1% · 仲介費上限6%</span>
       </div>
-      <div class="header-controls">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      <div class="top-actions">
+        <label class="sr-only" for="langSelect" data-text="langLabel">語言</label>
+        <select id="langSelect" class="lang-select" aria-label="語言">
+          <option value="zh-TW" selected>繁體中文</option>
+          <option value="en">EN</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="tw-house-closing-offline.html" data-text="offlineSave" data-title="offlineTitle">離線單檔</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">關於</button>
       </div>
     </header>
 
-    <div class="workspace">
-      <section class="panel inputs-panel" aria-label="Inputs">
-        <div class="preset-group" role="group" aria-labelledby="presetLabel">
-          <span id="presetLabel" class="sr-only" data-text="presetLabel">Transaction type</span>
-          <button type="button" class="preset-btn" data-mode="resale" data-text="presetResale" aria-pressed="true">Resale</button>
-          <button type="button" class="preset-btn" data-mode="presale" data-text="presetPresale" aria-pressed="false">Pre-sale</button>
-          <button type="button" class="preset-btn" data-mode="fsbo" data-text="presetFsbo" aria-pressed="false">Direct / FSBO</button>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">契稅條例 6% · 印花稅法 0.1% (無條件捨去) · 土地法規費 0.1% (貸款 1.2 倍) · 仲介費買賣合計上限 6%</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="交屋總帳摘要">
+      <div class="ms-item"><span data-text="msTotalClosing">交屋總花費</span><strong id="msTotalClosingVal">NT$408,990</strong></div>
+      <div class="ms-item"><span data-text="msStatutory">法定稅費規費</span><strong id="msStatutoryVal">NT$77,990</strong></div>
+      <div class="ms-item"><span data-text="msBroker">買方仲介費</span><strong id="msBrokerVal">NT$300,000</strong></div>
+    </section>
+
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">房屋交易與公契條件 (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">重設</button>
         </div>
 
-        <div class="field-card">
-          <div class="field-head">
-            <label for="priceInput" data-text="priceLabel">Purchase price</label>
-            <div class="input-wrap">
-              <input id="priceInput" type="number" inputmode="decimal" min="10" max="500000" step="10" value="1500">
-              <span class="unit" data-text="priceUnit">10k TWD</span>
-            </div>
+        <div class="preset-row" role="group" aria-label="快速交易情境">
+          <button type="button" class="chip" data-preset="resale" data-text="presetResale">中古屋 (2%仲介)</button>
+          <button type="button" class="chip" data-preset="presale" data-text="presetPresale">預售屋交屋</button>
+          <button type="button" class="chip" data-preset="fsbo" data-text="presetFsbo">屋主自售</button>
+          <button type="button" class="chip" data-preset="allCash" data-text="presetAllCash">全額現金購屋</button>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label for="contractPriceTwd" data-text="lblContractPrice">成交總價 (TWD)</label>
+            <input id="contractPriceTwd" name="contractPriceTwd" type="text" inputmode="numeric" autocomplete="off" value="15000000">
+            <small class="hint" data-text="hintContractPrice">1 – 500,000,000 元（整數，不含千分位逗號）。供計算買方仲介費、法定 6% 上限與履保費。</small>
           </div>
-          <div class="chip-row" role="group" aria-label="Price presets">
-            <button type="button" class="chip" data-target="price" data-val="1000" dir="ltr">1000</button>
-            <button type="button" class="chip" data-target="price" data-val="1500" dir="ltr">1500</button>
-            <button type="button" class="chip" data-target="price" data-val="2000" dir="ltr">2000</button>
-            <button type="button" class="chip" data-target="price" data-val="3000" dir="ltr">3000</button>
+          <div class="field">
+            <label for="mortgageAmountTwd" data-text="lblMortgageAmount">房貸本金 (TWD)</label>
+            <input id="mortgageAmountTwd" name="mortgageAmountTwd" type="text" inputmode="numeric" autocomplete="off" value="10000000">
+            <small class="hint" data-text="hintMortgageAmount">0 – 500,000,000 元。抵押權設定規費以貸款金額 × 1.2 倍之千分之一計算；填 0 表示無貸款。</small>
+          </div>
+          <div class="field">
+            <label for="buildingAssessedValueTwd" data-text="lblBuildingAssessed">房屋評定標準價格 (TWD)</label>
+            <input id="buildingAssessedValueTwd" name="buildingAssessedValueTwd" type="text" inputmode="numeric" autocomplete="off" value="1000000">
+            <small class="hint" data-text="hintBuildingAssessed">0 – 500,000,000 元。依稅單評定現值（非市價）；買賣契稅 6% 僅按建物課徵，土地免徵契稅。</small>
+          </div>
+          <div class="field">
+            <label for="landAnnouncedValueTwd" data-text="lblLandAnnounced">土地公告現值 (TWD)</label>
+            <input id="landAnnouncedValueTwd" name="landAnnouncedValueTwd" type="text" inputmode="numeric" autocomplete="off" value="3000000">
+            <small class="hint" data-text="hintLandAnnounced">0 – 500,000,000 元。與房屋評定現值合計為公契價額，印花稅 0.1% 採無條件捨去至整數元。</small>
+          </div>
+          <div class="field">
+            <label for="buyerBrokerPct" data-text="lblBuyerBrokerPct">買方仲介費率 (%)</label>
+            <input id="buyerBrokerPct" name="buyerBrokerPct" type="text" inputmode="decimal" autocomplete="off" value="2">
+            <small class="hint" data-text="hintBuyerBrokerPct">0 – 6%（最多 2 位小數）。內政部法定買賣雙方合計上限 6%，買方實務常見 0%–2%。</small>
+          </div>
+          <div class="field">
+            <label for="declaredLandValueTwd" data-text="lblDeclaredLand">土地申報地價 (TWD)</label>
+            <input id="declaredLandValueTwd" name="declaredLandValueTwd" type="text" inputmode="numeric" autocomplete="off" value="750000">
+            <small class="hint" data-text="hintDeclaredLand">0 – 500,000,000 元。地政所有權移轉規費以「申報地價＋建物現值」0.1% 計算。</small>
+          </div>
+          <div class="field">
+            <label for="titleCertCount" data-text="lblTitleCertCount">買賣權狀張數 (張)</label>
+            <input id="titleCertCount" name="titleCertCount" type="text" inputmode="numeric" autocomplete="off" value="2">
+            <small class="hint" data-text="hintTitleCertCount">0 – 20 張（整數）。每張書狀費 NT$80（通常土地與建物各 1 張共 2 張）。</small>
+          </div>
+          <div class="field">
+            <label for="escrowEnabled" data-text="lblEscrow">履約保證買方分擔 (0.03%)</label>
+            <select id="escrowEnabled" name="escrowEnabled">
+              <option value="true" data-text="optEscrowYes" selected>計入（成交價 × 0.03%）</option>
+              <option value="false" data-text="optEscrowNo">不計入（NT$0）</option>
+            </select>
+            <small class="hint" data-text="hintEscrow">中古屋或自售常見履約保證總費率 0.06% 由買賣雙方各半（買方 0.03%）。</small>
+          </div>
+          <div class="field">
+            <label for="scrivenerFeeTwd" data-text="lblScrivenerFee">代書過戶與設定費 (TWD)</label>
+            <input id="scrivenerFeeTwd" name="scrivenerFeeTwd" type="text" inputmode="numeric" autocomplete="off" value="19000">
+            <small class="hint" data-text="hintScrivenerFee">0 – 500,000 元。市場常見參考值約 NT$14,000（移轉）＋ NT$5,000（設定）。</small>
+          </div>
+          <div class="field">
+            <label for="bankAndInsuranceFeeTwd" data-text="lblBankAndIns">銀行開辦與首年火險地震險 (TWD)</label>
+            <input id="bankAndInsuranceFeeTwd" name="bankAndInsuranceFeeTwd" type="text" inputmode="numeric" autocomplete="off" value="7500">
+            <small class="hint" data-text="hintBankAndIns">0 – 500,000 元。有貸款時套用（例：開辦 NT$5,000＋保險 NT$2,500）；無貸款自動為 0。</small>
+          </div>
+          <div class="field field-wide">
+            <label for="otherClosingFeeTwd" data-text="lblOtherClosing">其他交屋預收／分攤雜支 (TWD)</label>
+            <input id="otherClosingFeeTwd" name="otherClosingFeeTwd" type="text" inputmode="numeric" autocomplete="off" value="0">
+            <small class="hint" data-text="hintOtherClosing">0 – 5,000,000 元。預售屋外水電瓦斯管線費、管理費預收或房屋／地價稅分攤。</small>
           </div>
         </div>
 
-        <div class="field-grid-2">
-          <div class="field-card">
-            <div class="field-head">
-              <label for="ltvInput" data-text="ltvLabel">Mortgage LTV</label>
-              <div class="input-wrap compact">
-                <input id="ltvInput" type="number" inputmode="decimal" min="0" max="95" step="5" value="80">
-                <span class="unit" data-text="ltvUnit">%</span>
-              </div>
-            </div>
-            <div class="chip-row" role="group" aria-label="LTV presets">
-              <button type="button" class="chip" data-target="ltv" data-val="0" dir="ltr">0%</button>
-              <button type="button" class="chip" data-target="ltv" data-val="70" dir="ltr">70%</button>
-              <button type="button" class="chip" data-target="ltv" data-val="80" dir="ltr">80%</button>
-              <button type="button" class="chip" data-target="ltv" data-val="85" dir="ltr">85%</button>
-            </div>
-          </div>
-
-          <div class="field-card">
-            <div class="field-head">
-              <label for="agencyInput" data-text="agencyLabel">Buyer agency fee</label>
-              <div class="input-wrap compact">
-                <input id="agencyInput" type="number" inputmode="decimal" min="0" max="6" step="0.5" value="2">
-                <span class="unit" data-text="agencyUnit">%</span>
-              </div>
-            </div>
-            <div class="chip-row" role="group" aria-label="Agency fee presets">
-              <button type="button" class="chip" data-target="agency" data-val="0" dir="ltr">0%</button>
-              <button type="button" class="chip" data-target="agency" data-val="1" dir="ltr">1%</button>
-              <button type="button" class="chip" data-target="agency" data-val="2" dir="ltr">2%</button>
-            </div>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">在此瀏覽器記住輸入數值</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">清除已存資料</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">確認清除？</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">取消</button>
           </div>
         </div>
-
-        <details id="advancedPanel" class="advanced-panel">
-          <summary data-text="advancedSummary">Assessed tax values &amp; fee fine-tuning</summary>
-          <div class="advanced-body">
-            <p class="hint-text" data-text="autoAssessedNote"></p>
-            <label class="toggle-row" for="manualAssessedInput">
-              <input id="manualAssessedInput" type="checkbox">
-              <span data-text="manualAssessedLabel">Enter exact tax bill &amp; land values manually</span>
-            </label>
-            <div class="fine-grid">
-              <label class="fine-field">
-                <span data-text="houseAssessedLabel">Assessed house value</span>
-                <div class="input-wrap compact">
-                  <input id="houseWanInput" type="number" inputmode="decimal" min="0" max="500000" step="1">
-                  <span class="unit" data-text="priceUnit">10k TWD</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="landAssessedLabel">Assessed land value</span>
-                <div class="input-wrap compact">
-                  <input id="landWanInput" type="number" inputmode="decimal" min="0" max="500000" step="1">
-                  <span class="unit" data-text="priceUnit">10k TWD</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="declaredLandLabel">Declared land value</span>
-                <div class="input-wrap compact">
-                  <input id="declaredLandWanInput" type="number" inputmode="decimal" min="0" max="500000" step="0.5">
-                  <span class="unit" data-text="priceUnit">10k TWD</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="certCountLabel">Title certificates</span>
-                <div class="input-wrap compact">
-                  <input id="certCountInput" type="number" inputmode="numeric" min="0" max="20" step="1">
-                  <span class="unit" data-text="unitSheets">pcs</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="scrivenerTransferLabel">Scrivener transfer fee</span>
-                <div class="input-wrap compact">
-                  <input id="scrivenerTransferInput" type="number" inputmode="numeric" min="0" max="200000" step="500">
-                  <span class="unit" data-text="unitNtd">TWD</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="scrivenerMortgageLabel">Scrivener mortgage fee</span>
-                <div class="input-wrap compact">
-                  <input id="scrivenerMortgageInput" type="number" inputmode="numeric" min="0" max="200000" step="500">
-                  <span class="unit" data-text="unitNtd">TWD</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="bankFeeLabel">Bank origination fee</span>
-                <div class="input-wrap compact">
-                  <input id="bankFeeInput" type="number" inputmode="numeric" min="0" max="200000" step="500">
-                  <span class="unit" data-text="unitNtd">TWD</span>
-                </div>
-              </label>
-              <label class="fine-field">
-                <span data-text="insuranceLabel">Fire &amp; quake insurance</span>
-                <div class="input-wrap compact">
-                  <input id="insuranceInput" type="number" inputmode="numeric" min="0" max="200000" step="100">
-                  <span class="unit" data-text="unitNtd">TWD</span>
-                </div>
-              </label>
-            </div>
-            <label class="toggle-row" for="escrowInput">
-              <input id="escrowInput" type="checkbox">
-              <span data-text="escrowLabel">Escrow service (buyer 0.03%)</span>
-            </label>
-            <label class="fine-field full-span">
-              <span data-text="otherLabel">Other closing prepayments</span>
-              <div class="input-wrap compact">
-                <input id="otherInput" type="number" inputmode="numeric" min="0" max="5000000" step="1000">
-                <span class="unit" data-text="unitNtd">TWD</span>
-              </div>
-            </label>
-          </div>
-        </details>
       </section>
 
-      <section class="panel result-panel" aria-label="Closing cashflow result">
-        <div class="hero-card">
-          <div class="hero-top">
-            <span class="eyebrow" data-text="resultEyebrow">Closing cashflow beyond down payment</span>
-            <span id="ratioBadge" class="ratio-badge" dir="ltr">3.28%</span>
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">買房交屋總帳試算結果</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">複製摘要</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">匯出 CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">分享連結</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">列印 A4</button>
           </div>
-          <output id="closingTotal" class="hero-total" dir="ltr">NT$ 491,703</output>
-          <div class="hero-sub" id="heroSub" dir="ltr">≈ 49.2 萬 · 3.28% of purchase price</div>
-          <div class="cash-summary" id="cashSummary"></div>
         </div>
 
-        <ul class="ledger" id="ledgerList" aria-label="Itemized breakdown"></ul>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-        <div class="action-bar">
-          <button id="copySummary" type="button" class="btn-primary">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span data-text="copySummary">Copy breakdown</span>
-          </button>
-          <button id="shareScenario" type="button" class="btn-secondary">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/></svg>
-            <span data-text="shareScenario">Share link</span>
-          </button>
-          <button id="resetDefaults" type="button" class="btn-ghost" data-text="resetDefaults">Reset</button>
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiTotalClosing">自備款以外交屋總花費</span>
+            <strong id="kpiTotalClosingVal" class="kpi-value">NT$408,990</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiTotalCash">交屋應備現金總額</span>
+            <strong id="kpiTotalCashVal" class="kpi-value">NT$5,408,990</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiStatutory">法定政府稅費與規費</span>
+            <strong id="kpiStatutoryVal" class="kpi-value">NT$77,990</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiClosingRatio">交屋費用佔總價比</span>
+            <strong id="kpiClosingRatioVal" class="kpi-value">2.73%</strong>
+          </div>
         </div>
 
-        <p class="disclaimer" data-text="resultDisclaimer"></p>
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">法定稅費、地政規費與交屋明細</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowDeedTax">買賣契稅（建物評定現值 × 6%）</dt><dd id="rowDeedTaxVal">—</dd></div>
+            <div><dt data-text="rowPublicDeed">公契總現值（土地公告＋建物評定）</dt><dd id="rowPublicDeedVal">—</dd></div>
+            <div><dt data-text="rowStampTax">公契印花稅（0.1% 無條件捨去）</dt><dd id="rowStampTaxVal">—</dd></div>
+            <div><dt data-text="rowMortgageRegBase">抵押權設定金額（房貸 × 1.2 倍）</dt><dd id="rowMortgageRegBaseVal">—</dd></div>
+            <div><dt data-text="rowMortgageRegFee">抵押權設定規費（設定額 × 0.1%）</dt><dd id="rowMortgageRegFeeVal">—</dd></div>
+            <div><dt data-text="rowLandRegTotal">所有權移轉規費＋權狀書狀費</dt><dd id="rowLandRegTotalVal">—</dd></div>
+            <div><dt data-text="rowMortgageExtras">他項權利書狀＋銀行開辦與保險</dt><dd id="rowMortgageExtrasVal">—</dd></div>
+            <div><dt data-text="rowBuyerBroker">買方仲介服務費</dt><dd id="rowBuyerBrokerVal">—</dd></div>
+            <div><dt data-text="rowBrokerCap">法定買賣合計仲介費上限（6%）</dt><dd id="rowBrokerCapVal">—</dd></div>
+            <div><dt data-text="rowEscrowScrivener">代書費＋履約保證買方分擔</dt><dd id="rowEscrowScrivenerVal">—</dd></div>
+            <div><dt data-text="rowOtherClosing">其他交屋預收／分攤雜支</dt><dd id="rowOtherClosingVal">—</dd></div>
+            <div><dt data-text="rowDownPayment">頭期自備款（成交價 − 房貸本金）</dt><dd id="rowDownPaymentVal">—</dd></div>
+          </dl>
+        </div>
+
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">剪貼簿遭封鎖 — 請選取並複製以下文字：</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">關閉</button>
+          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
+        </div>
       </section>
     </div>
+
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">2026 法源依據與適用範圍說明</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.etax.nat.gov.tw/" target="_blank" rel="noopener noreferrer">財政部賦稅署 (Ministry of Finance) — 契稅條例（買賣契稅 6% 按房屋評定標準價格）及印花稅法（不動產買賣契據千分之一無條件捨去）</a></li>
+        <li><a href="https://www.land.moi.gov.tw/" target="_blank" rel="noopener noreferrer">內政部地政司 (Ministry of the Interior) — 不動產經紀業報酬計收標準（買賣雙方合計上限 6%）及土地登記規費千分之一</a></li>
+      </ul>
+    </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-    <section class="guide-block">
-      <h3 data-text="guideSectionTitle">How to use &amp; 2026 Taiwan statutory basis</h3>
-      <p data-text="guideStep1"></p>
-      <p data-text="guideStep2"></p>
-      <h3 data-text="guideLegalTitle">Statutory sources &amp; disclaimer (Taiwan Only)</h3>
-      <p class="guide-legal" data-text="guideLegalBody"></p>
-    </section>
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">關於</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">關閉</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>tw-mof-moi-house-closing-2026</code> · <span id="activeVersion">v004</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="tw-house-closing.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">連線時自動檢查更新</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">檢查更新</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-    <footer>
-      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=tw-house-closing&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="toastUndo" type="button" data-text="undoAction" hidden>Undo</button>
-  </div>
 </body>
 </html>

@@ -1,0 +1,99 @@
+{
+  "version": "1.2.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "TW Deed Tax / Stamp Tax / Land Act: Strict whole-TWD parser (0..500,000,000 TWD, ungrouped, unsigned, integer TWD)",
+      "regional": true
+    },
+    "contractPriceTwdField": {
+      "kind": "field",
+      "basis": "Contract price in whole TWD (1..500,000,000)",
+      "regional": true
+    },
+    "buildingAssessedValueTwdField": {
+      "kind": "field",
+      "basis": "Government-assessed building value in whole TWD (0..500,000,000)",
+      "regional": true
+    },
+    "landAnnouncedValueTwdField": {
+      "kind": "field",
+      "basis": "Government-announced land value in whole TWD (0..500,000,000)",
+      "regional": true
+    },
+    "mortgageAmountTwdField": {
+      "kind": "field",
+      "basis": "Bank mortgage principal in whole TWD (0..500,000,000)",
+      "regional": true
+    },
+    "buyerBrokerPctField": {
+      "kind": "field",
+      "basis": "Buyer brokerage rate 0..6% (max 2 decimals) within 6% combined cap",
+      "regional": true
+    },
+    "declaredLandValueTwdField": {
+      "kind": "field",
+      "basis": "Declared land value in whole TWD (0..500,000,000)",
+      "regional": true
+    },
+    "titleCertCountField": {
+      "kind": "field",
+      "basis": "Ownership title certificate count (0..20 integer, NT$80 each)",
+      "regional": true
+    },
+    "escrowEnabledField": {
+      "kind": "field",
+      "basis": "Buyer-half 0.03% escrow toggle boolean",
+      "regional": true
+    },
+    "scrivenerFeeTwdField": {
+      "kind": "field",
+      "basis": "Scrivener fee in whole TWD (0..500,000)",
+      "regional": true
+    },
+    "bankAndInsuranceFeeTwdField": {
+      "kind": "field",
+      "basis": "Bank origination + Yr-1 fire/quake insurance in whole TWD (0..500,000)",
+      "regional": true
+    },
+    "otherClosingFeeTwdField": {
+      "kind": "field",
+      "basis": "Other closing prepayments in whole TWD (0..5,000,000)",
+      "regional": true
+    },
+    "stampTaxFloorCliff": {
+      "kind": "boundary",
+      "basis": "Stamp Tax Act 0.1% FLOOR step at public deed value 4,000,999 -> 4,001,000 -> 4,001,999",
+      "regional": true
+    },
+    "mortgageActiveCliff": {
+      "kind": "boundary",
+      "basis": "Land Act mortgage right certificate NT$80 activates only when mortgageAmountTwd > 0",
+      "regional": true
+    },
+    "deedTaxHalfUpCliff": {
+      "kind": "boundary",
+      "basis": "Deed Tax Act 6% HALF_UP rounding step at 100,024 (6,001.44) -> 100,025 (6,001.50)",
+      "regional": true
+    }
+  }
+}

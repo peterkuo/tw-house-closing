@@ -1,0 +1,1476 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "tw-house-closing",
+  "r230Probes": {
+    "amount": {
+      "digits": 0,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "15,000,000",
+        null
+      ],
+      "min": "0",
+      "max": "500000000",
+      "extra": [
+        [
+          "15000000",
+          15000000
+        ],
+        [
+          "500000000",
+          500000000
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500000001",
+          null
+        ],
+        [
+          "15000000.5",
+          null
+        ]
+      ],
+      "basis": "TW Deed Tax / Stamp Tax / Land Act: Strict whole-TWD parser (0..500,000,000 TWD, ungrouped, unsigned, integer TWD)"
+    },
+    "fields": {
+      "contractPriceTwdField": {
+        "field": "contractPriceTwd",
+        "outputId": "buyerBrokerFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "10000000",
+          200000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "15,000,000",
+            null
+          ]
+        ],
+        "basis": "Contract price in whole TWD (1..500,000,000)"
+      },
+      "buildingAssessedValueTwdField": {
+        "field": "buildingAssessedValueTwd",
+        "outputId": "deedTaxTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "500000",
+          30000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "1,000,000",
+            null
+          ]
+        ],
+        "basis": "Government-assessed building value in whole TWD (0..500,000,000)"
+      },
+      "landAnnouncedValueTwdField": {
+        "field": "landAnnouncedValueTwd",
+        "outputId": "stampTaxTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "1500000",
+          2500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "3,000,000",
+            null
+          ]
+        ],
+        "basis": "Government-announced land value in whole TWD (0..500,000,000)"
+      },
+      "mortgageAmountTwdField": {
+        "field": "mortgageAmountTwd",
+        "outputId": "mortgageRegFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "10000000",
+          12000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "10,000,000",
+            null
+          ]
+        ],
+        "basis": "Bank mortgage principal in whole TWD (0..500,000,000)"
+      },
+      "buyerBrokerPctField": {
+        "field": "buyerBrokerPct",
+        "outputId": "buyerBrokerFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "1.5",
+          225000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.1",
+            null
+          ],
+          [
+            "6.01",
+            null
+          ],
+          [
+            "2.123",
+            null
+          ]
+        ],
+        "basis": "Buyer brokerage rate 0..6% (max 2 decimals) within 6% combined cap"
+      },
+      "declaredLandValueTwdField": {
+        "field": "declaredLandValueTwd",
+        "outputId": "transferRegFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "1000000",
+          2000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500000001",
+            null
+          ],
+          [
+            "750,000",
+            null
+          ]
+        ],
+        "basis": "Declared land value in whole TWD (0..500,000,000)"
+      },
+      "titleCertCountField": {
+        "field": "titleCertCount",
+        "outputId": "titleCertFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "3",
+          240
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "21",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ]
+        ],
+        "basis": "Ownership title certificate count (0..20 integer, NT$80 each)"
+      },
+      "escrowEnabledField": {
+        "field": "escrowEnabled",
+        "outputId": "escrowFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "false",
+          0
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "1",
+            null
+          ]
+        ],
+        "basis": "Buyer-half 0.03% escrow toggle boolean"
+      },
+      "scrivenerFeeTwdField": {
+        "field": "scrivenerFeeTwd",
+        "outputId": "totalClosingCostTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "14000",
+          403990
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500001",
+            null
+          ],
+          [
+            "19,000",
+            null
+          ]
+        ],
+        "basis": "Scrivener fee in whole TWD (0..500,000)"
+      },
+      "bankAndInsuranceFeeTwdField": {
+        "field": "bankAndInsuranceFeeTwd",
+        "outputId": "bankAndInsAppliedTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "8000",
+          8000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "500001",
+            null
+          ],
+          [
+            "7,500",
+            null
+          ]
+        ],
+        "basis": "Bank origination + Yr-1 fire/quake insurance in whole TWD (0..500,000)"
+      },
+      "otherClosingFeeTwdField": {
+        "field": "otherClosingFeeTwd",
+        "outputId": "totalClosingCostTwd",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "50000",
+          458990
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "5000001",
+            null
+          ],
+          [
+            "50,000",
+            null
+          ]
+        ],
+        "basis": "Other closing prepayments in whole TWD (0..5,000,000)"
+      }
+    },
+    "boundaries": {
+      "stampTaxFloorCliff": {
+        "field": "buildingAssessedValueTwd",
+        "outputId": "stampTaxTwd",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "1000999",
+          4000
+        ],
+        "at": [
+          "1001000",
+          4001
+        ],
+        "after": [
+          "1001999",
+          4001
+        ],
+        "basis": "Stamp Tax Act 0.1% FLOOR step at public deed value 4,000,999 -> 4,001,000 -> 4,001,999"
+      },
+      "mortgageActiveCliff": {
+        "field": "mortgageAmountTwd",
+        "outputId": "mortgageCertFeeTwd",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "0",
+          0
+        ],
+        "at": [
+          "1",
+          80
+        ],
+        "after": [
+          "10000000",
+          80
+        ],
+        "basis": "Land Act mortgage right certificate NT$80 activates only when mortgageAmountTwd > 0"
+      },
+      "deedTaxHalfUpCliff": {
+        "field": "buildingAssessedValueTwd",
+        "outputId": "deedTaxTwd",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "100024",
+          6001
+        ],
+        "at": [
+          "100025",
+          6002
+        ],
+        "after": [
+          "100026",
+          6002
+        ],
+        "basis": "Deed Tax Act 6% HALF_UP rounding step at 100,024 (6,001.44) -> 100,025 (6,001.50)"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 60000,
+        "totalClosingCostTwd": 408990,
+        "totalCashNeededTwd": 5408990
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Building NT$1,000,000 -> Deed Tax 6% = NT$60,000 — 1,000,000 * 6% = 60,000; full default closing = 408,990"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "publicDeedValueTwd": 4000000,
+        "stampTaxTwd": 4000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Land NT$3M + Building NT$1M = NT$4M -> Stamp Tax 0.1% = NT$4,000 — floor((3,000,000 + 1,000,000) * 0.001) = 4,000"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "mortgageRegBaseTwd": 12000000,
+        "mortgageRegFeeTwd": 12000,
+        "mortgageSetupTotalTwd": 19580
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Mortgage NT$10M -> 1.2x = NT$12M -> 0.1% = NT$12,000 reg fee — 10,000,000 * 1.2 * 0.001 = 12,000"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "buyerBrokerFeeTwd": 300000,
+        "maxCombinedCapTwd": 900000,
+        "closingCostRatioBps": 273
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Contract NT$15M, buyer 2% -> NT$300,000; statutory 6% cap = NT$900,000 — 15,000,000 * 2% = 300,000; 15,000,000 * 6% = 900,000"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "500000",
+        "landAnnouncedValueTwd": "1500000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 30000,
+        "stampTaxTwd": 2000,
+        "publicDeedValueTwd": 2000000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Building NT$500k + Land NT$1.5M -> Deed 30k + Stamp 2k — 500k * 6% = 30,000; floor(2,000,000 * 0.001) = 2,000"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000999",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "publicDeedValueTwd": 4000999,
+        "stampTaxTwd": 4000,
+        "deedTaxTwd": 60060
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Section 5 counterexample: Stamp Tax FLOOR on 4,000,999 -> 4,000 (not 4,001) — floor(4,000,999 / 1000) = 4,000; round(1,000,999 * 0.06) = 60,060"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "765933",
+        "landAnnouncedValueTwd": "1234567",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "publicDeedValueTwd": 2000500,
+        "stampTaxTwd": 2000,
+        "deedTaxTwd": 45956
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Section 5 counterexample: Stamp Tax FLOOR on 2,000,500 -> 2,000 (not 2,001) — floor(2,000,500 / 1000) = 2,000; round(765,933 * 0.06) = 45,956"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "999",
+        "landAnnouncedValueTwd": "0",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "publicDeedValueTwd": 999,
+        "stampTaxTwd": 0,
+        "deedTaxTwd": 60
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Section 5 counterexample: Stamp Tax FLOOR on 999 -> 0 (not 1) — floor(999 / 1000) = 0; round(999 * 0.06) = 60"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "500",
+        "landAnnouncedValueTwd": "500",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "publicDeedValueTwd": 1000,
+        "stampTaxTwd": 1,
+        "deedTaxTwd": 30
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Stamp Tax exact boundary 1,000 -> 1 — floor(1,000 / 1000) = 1; 500 * 0.06 = 30"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1500500",
+        "landAnnouncedValueTwd": "2500499",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "publicDeedValueTwd": 4000999,
+        "stampTaxTwd": 4000,
+        "deedTaxTwd": 90030
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Stamp Tax FLOOR on 4,000,999 split across land & building — floor(4,000,999 / 1000) = 4,000; 1,500,500 * 0.06 = 90,030"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "0",
+        "landAnnouncedValueTwd": "5000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 0,
+        "stampTaxTwd": 5000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Land-only transfer: Deed Tax exempt (0), Stamp Tax 0.1% applies — Land exempt from deed tax; floor(5,000,000 / 1000) = 5,000"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "100025",
+        "landAnnouncedValueTwd": "0",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 6002,
+        "stampTaxTwd": 100
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Deed Tax HALF_UP cliff: 100,025 * 6% = 6,001.5 -> 6,002 — 100,025 * 6 / 100 = 6,001.5 -> HALF_UP = 6,002"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "100024",
+        "landAnnouncedValueTwd": "0",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 6001,
+        "stampTaxTwd": 100
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Deed Tax below half: 100,024 * 6% = 6,001.44 -> 6,001 — 100,024 * 6 / 100 = 6,001.44 -> HALF_UP = 6,001"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "0",
+        "landAnnouncedValueTwd": "0",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 0,
+        "stampTaxTwd": 0,
+        "publicDeedValueTwd": 0
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Zero assessed building and land -> 0 deed and stamp tax — Zero bases yield 0 deed and stamp tax"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "0",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "hasMortgage": false,
+        "mortgageRegBaseTwd": 0,
+        "mortgageRegFeeTwd": 0,
+        "mortgageCertFeeTwd": 0,
+        "bankAndInsAppliedTwd": 0,
+        "mortgageSetupTotalTwd": 0,
+        "downPaymentTwd": 15000000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "All-cash purchase (mortgage = 0): zero mortgage fees and bank/ins — All mortgage-dependent fees zeroed when loan = 0"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "1",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "hasMortgage": true,
+        "mortgageRegBaseTwd": 1,
+        "mortgageRegFeeTwd": 0,
+        "mortgageCertFeeTwd": 80,
+        "bankAndInsAppliedTwd": 7500,
+        "mortgageSetupTotalTwd": 7580
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Tiny mortgage NT$1 activates mortgage cert and bank/ins — hasMortgage true for loan = 1"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "417",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "mortgageRegBaseTwd": 500,
+        "mortgageRegFeeTwd": 1
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Mortgage reg fee HALF_UP cliff: 417 * 1.2 * 0.001 = 0.5004 -> 1 — 417 * 12 / 10000 = 0.5004 -> HALF_UP = 1"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "416",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "mortgageRegBaseTwd": 499,
+        "mortgageRegFeeTwd": 0
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Mortgage reg fee below half: 416 * 1.2 * 0.001 = 0.4992 -> 0 — 416 * 12 / 10000 = 0.4992 -> HALF_UP = 0"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "20000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "16000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "mortgageRegBaseTwd": 19200000,
+        "mortgageRegFeeTwd": 19200,
+        "downPaymentTwd": 4000000,
+        "buyerBrokerFeeTwd": 400000,
+        "maxCombinedCapTwd": 1200000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "NT$20M contract with 80% LTV (NT$16M loan) — 16M * 1.2 * 0.001 = 19,200; down payment = 4M"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "10000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "12000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "downPaymentTwd": 0,
+        "mortgageRegFeeTwd": 14400
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Mortgage > contract price clamps downPaymentTwd to 0 — max(0, 10M - 12M) = 0; 12M * 1.2 * 0.001 = 14,400"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "0",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "buyerBrokerFeeTwd": 0,
+        "maxCombinedCapTwd": 900000,
+        "totalClosingCostTwd": 108990
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "0% buyer brokerage (FSBO / pre-sale) — 0% broker fee; 6% statutory cap remains 900,000"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "1",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "buyerBrokerFeeTwd": 150000,
+        "totalClosingCostTwd": 258990
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "1% buyer brokerage — 15M * 1% = 150,000"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "12345678",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "1.55",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "buyerBrokerFeeTwd": 191358,
+        "maxCombinedCapTwd": 740741
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Decimal buyer brokerage 1.55% on NT$12,345,678 — round(12,345,678 * 155 / 10000) = 191,358"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "6",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "buyerBrokerFeeTwd": 900000,
+        "maxCombinedCapTwd": 900000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "6% maximum statutory buyer brokerage — 15M * 6% = 900,000 equals statutory 6% cap"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "100000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "buyerBrokerFeeTwd": 2000000,
+        "maxCombinedCapTwd": 6000000,
+        "escrowFeeTwd": 30000
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Luxury NT$100M contract: 2% broker + 0.03% escrow — 100M * 2% = 2M; 100M * 0.03% = 30,000"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "false",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "escrowFeeTwd": 0,
+        "totalClosingCostTwd": 404490
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Escrow disabled -> NT$0 escrow fee — 408,990 - 4,500 = 404,490"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "20",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "titleCertFeeTwd": 1600,
+        "landRegTotalTwd": 3350
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Max 20 title certificates -> NT$1,600 cert fee — 20 * 80 = 1,600; 1,750 + 1,600 = 3,350"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "0",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "titleCertFeeTwd": 0,
+        "landRegTotalTwd": 1750
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Zero title certificates -> NT$0 cert fee — 0 * 80 = 0; transferRegFee = 1,750"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "25000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "150000"
+      },
+      "expected": {
+        "totalClosingCostTwd": 564990,
+        "totalCashNeededTwd": 5564990
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Custom scrivener NT$25k + other closing NT$150k — 408,990 + 6,000 + 150,000 = 564,990"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "18000000",
+        "buildingAssessedValueTwd": "1500000",
+        "landAnnouncedValueTwd": "3500000",
+        "mortgageAmountTwd": "14400000",
+        "buyerBrokerPct": "0",
+        "declaredLandValueTwd": "875000",
+        "titleCertCount": "2",
+        "escrowEnabled": "false",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 90000,
+        "stampTaxTwd": 5000,
+        "mortgageRegFeeTwd": 17280,
+        "landRegTotalTwd": 2535,
+        "mortgageSetupTotalTwd": 24860,
+        "escrowFeeTwd": 0,
+        "totalClosingCostTwd": 141395,
+        "downPaymentTwd": 3600000,
+        "totalCashNeededTwd": 3741395
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Pre-sale handover preset full check — 90k + 5k + 2,535 + 24,860 + 19k = 141,395"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2020-01-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 60000,
+        "stampTaxTwd": 4000,
+        "totalClosingCostTwd": 408990
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Active window start boundary 2020-01-01 — Valid on 2020-01-01"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "15000000",
+        "buildingAssessedValueTwd": "1000000",
+        "landAnnouncedValueTwd": "3000000",
+        "mortgageAmountTwd": "10000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "750000",
+        "titleCertCount": "2",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "19000",
+        "bankAndInsuranceFeeTwd": "7500",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "deedTaxTwd": 60000,
+        "stampTaxTwd": 4000,
+        "totalClosingCostTwd": 408990
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Active window end boundary 2026-12-31 — Valid on 2026-12-31"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "1",
+        "buildingAssessedValueTwd": "0",
+        "landAnnouncedValueTwd": "0",
+        "mortgageAmountTwd": "0",
+        "buyerBrokerPct": "0",
+        "declaredLandValueTwd": "0",
+        "titleCertCount": "0",
+        "escrowEnabled": "false",
+        "scrivenerFeeTwd": "0",
+        "bankAndInsuranceFeeTwd": "0",
+        "otherClosingFeeTwd": "0"
+      },
+      "expected": {
+        "totalClosingCostTwd": 0,
+        "downPaymentTwd": 1,
+        "totalCashNeededTwd": 1,
+        "closingCostRatioBps": 0
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Minimum contract price NT$1 with all other fields 0 — Lower bound check"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "tw-mof-moi-house-closing-2026",
+      "input": {
+        "contractPriceTwd": "500000000",
+        "buildingAssessedValueTwd": "50000000",
+        "landAnnouncedValueTwd": "150000000",
+        "mortgageAmountTwd": "200000000",
+        "buyerBrokerPct": "2",
+        "declaredLandValueTwd": "40000000",
+        "titleCertCount": "4",
+        "escrowEnabled": "true",
+        "scrivenerFeeTwd": "50000",
+        "bankAndInsuranceFeeTwd": "20000",
+        "otherClosingFeeTwd": "100000"
+      },
+      "expected": {
+        "deedTaxTwd": 3000000,
+        "stampTaxTwd": 200000,
+        "buyerBrokerFeeTwd": 10000000,
+        "maxCombinedCapTwd": 30000000,
+        "landRegTotalTwd": 90320,
+        "mortgageSetupTotalTwd": 260080,
+        "escrowFeeTwd": 150000,
+        "totalClosingCostTwd": 13850400,
+        "downPaymentTwd": 300000000,
+        "totalCashNeededTwd": 313850400
+      },
+      "sourceRefs": [
+        "https://www.etax.nat.gov.tw/"
+      ],
+      "derivation": [
+        "Maximum contract price NT$500M full scenario — Upper bound BigInt exactness check"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,12 @@
 {
-  "name": "Taiwan Home Closing Cost",
-  "short_name": "Closing Cost",
-  "lang": "en",
+  "name": "台灣買房交屋總帳試算器 (2026)",
+  "short_name": "買房交屋總帳",
+  "lang": "zh-TW",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
-  "theme_color": "#f5f3ec",
+  "background_color": "#f6f7f9",
+  "theme_color": "#345747",
   "icons": [
     {
       "src": "./icons/app-192.png",

@@ -1,0 +1,407 @@
+{
+  "amount": {
+    "digits": 0,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": [
+      "15,000,000",
+      null
+    ],
+    "min": "0",
+    "max": "500000000",
+    "extra": [
+      [
+        "15000000",
+        15000000
+      ],
+      [
+        "500000000",
+        500000000
+      ],
+      [
+        "-1",
+        null
+      ],
+      [
+        "500000001",
+        null
+      ],
+      [
+        "15000000.5",
+        null
+      ]
+    ],
+    "basis": "TW Deed Tax / Stamp Tax / Land Act: Strict whole-TWD parser (0..500,000,000 TWD, ungrouped, unsigned, integer TWD)"
+  },
+  "fields": {
+    "contractPriceTwdField": {
+      "field": "contractPriceTwd",
+      "outputId": "buyerBrokerFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "10000000",
+        200000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "0",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500000001",
+          null
+        ],
+        [
+          "15,000,000",
+          null
+        ]
+      ],
+      "basis": "Contract price in whole TWD (1..500,000,000)"
+    },
+    "buildingAssessedValueTwdField": {
+      "field": "buildingAssessedValueTwd",
+      "outputId": "deedTaxTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "500000",
+        30000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500000001",
+          null
+        ],
+        [
+          "1,000,000",
+          null
+        ]
+      ],
+      "basis": "Government-assessed building value in whole TWD (0..500,000,000)"
+    },
+    "landAnnouncedValueTwdField": {
+      "field": "landAnnouncedValueTwd",
+      "outputId": "stampTaxTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "1500000",
+        2500
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500000001",
+          null
+        ],
+        [
+          "3,000,000",
+          null
+        ]
+      ],
+      "basis": "Government-announced land value in whole TWD (0..500,000,000)"
+    },
+    "mortgageAmountTwdField": {
+      "field": "mortgageAmountTwd",
+      "outputId": "mortgageRegFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "10000000",
+        12000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500000001",
+          null
+        ],
+        [
+          "10,000,000",
+          null
+        ]
+      ],
+      "basis": "Bank mortgage principal in whole TWD (0..500,000,000)"
+    },
+    "buyerBrokerPctField": {
+      "field": "buyerBrokerPct",
+      "outputId": "buyerBrokerFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "1.5",
+        225000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-0.1",
+          null
+        ],
+        [
+          "6.01",
+          null
+        ],
+        [
+          "2.123",
+          null
+        ]
+      ],
+      "basis": "Buyer brokerage rate 0..6% (max 2 decimals) within 6% combined cap"
+    },
+    "declaredLandValueTwdField": {
+      "field": "declaredLandValueTwd",
+      "outputId": "transferRegFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "1000000",
+        2000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500000001",
+          null
+        ],
+        [
+          "750,000",
+          null
+        ]
+      ],
+      "basis": "Declared land value in whole TWD (0..500,000,000)"
+    },
+    "titleCertCountField": {
+      "field": "titleCertCount",
+      "outputId": "titleCertFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "3",
+        240
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "21",
+          null
+        ],
+        [
+          "2.5",
+          null
+        ]
+      ],
+      "basis": "Ownership title certificate count (0..20 integer, NT$80 each)"
+    },
+    "escrowEnabledField": {
+      "field": "escrowEnabled",
+      "outputId": "escrowFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "false",
+        0
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "yes",
+          null
+        ],
+        [
+          "1",
+          null
+        ]
+      ],
+      "basis": "Buyer-half 0.03% escrow toggle boolean"
+    },
+    "scrivenerFeeTwdField": {
+      "field": "scrivenerFeeTwd",
+      "outputId": "totalClosingCostTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "14000",
+        403990
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500001",
+          null
+        ],
+        [
+          "19,000",
+          null
+        ]
+      ],
+      "basis": "Scrivener fee in whole TWD (0..500,000)"
+    },
+    "bankAndInsuranceFeeTwdField": {
+      "field": "bankAndInsuranceFeeTwd",
+      "outputId": "bankAndInsAppliedTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "8000",
+        8000
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "500001",
+          null
+        ],
+        [
+          "7,500",
+          null
+        ]
+      ],
+      "basis": "Bank origination + Yr-1 fire/quake insurance in whole TWD (0..500,000)"
+    },
+    "otherClosingFeeTwdField": {
+      "field": "otherClosingFeeTwd",
+      "outputId": "totalClosingCostTwd",
+      "evaluationDate": "2026-06-01",
+      "valid": [
+        "50000",
+        458990
+      ],
+      "cases": [
+        [
+          "",
+          null
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "5000001",
+          null
+        ],
+        [
+          "50,000",
+          null
+        ]
+      ],
+      "basis": "Other closing prepayments in whole TWD (0..5,000,000)"
+    }
+  },
+  "boundaries": {
+    "stampTaxFloorCliff": {
+      "field": "buildingAssessedValueTwd",
+      "outputId": "stampTaxTwd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "1000999",
+        4000
+      ],
+      "at": [
+        "1001000",
+        4001
+      ],
+      "after": [
+        "1001999",
+        4001
+      ],
+      "basis": "Stamp Tax Act 0.1% FLOOR step at public deed value 4,000,999 -> 4,001,000 -> 4,001,999"
+    },
+    "mortgageActiveCliff": {
+      "field": "mortgageAmountTwd",
+      "outputId": "mortgageCertFeeTwd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "0",
+        0
+      ],
+      "at": [
+        "1",
+        80
+      ],
+      "after": [
+        "10000000",
+        80
+      ],
+      "basis": "Land Act mortgage right certificate NT$80 activates only when mortgageAmountTwd > 0"
+    },
+    "deedTaxHalfUpCliff": {
+      "field": "buildingAssessedValueTwd",
+      "outputId": "deedTaxTwd",
+      "evaluationDate": "2026-06-01",
+      "before": [
+        "100024",
+        6001
+      ],
+      "at": [
+        "100025",
+        6002
+      ],
+      "after": [
+        "100026",
+        6002
+      ],
+      "basis": "Deed Tax Act 6% HALF_UP rounding step at 100,024 (6,001.44) -> 100,025 (6,001.50)"
+    }
+  }
+}

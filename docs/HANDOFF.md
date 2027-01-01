@@ -54,3 +54,7 @@ node tools/preview.mjs
 - **公關佇列**：已透過 `publish-app.mjs tw-house-closing --sync --queue` 投遞至 `webApps` 待合批收錄。
 
 - 2026-12-27 (v002): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
+- 2027-01-01 (v004): 完成 T3-LOW #50 法規修繕與 `calculator-kit v1.2`（`1.1.0-shell`）全面升級：
+  - 依 `docs/LAW-SPEC.md` 修正印花稅 `stampTaxTwd` 為法定 `FLOOR`（無條件捨去至整數元，修補原 `Math.round` 非千元倍數偏差），並以單一真實來源 `tools/calculator-kit/descriptor.json` 編譯 `calc.js` + `calc-descriptor.js`。
+  - 建立 `tools/test-profile.json`（`v004`、`confirmed`）與 34 筆獨立手算 Oracle（`tools/oracles/compact.json` → `tools/oracles/index.json` + `tools/r230-probes.json`），保留 18 語 `tools/directory-names.json` 與自訂屋簷帳冊圖示 `tools/icons.mjs`。
+  - `docs/LAW-SPEC.md` 晉升為 `R0-VERIFIED`。

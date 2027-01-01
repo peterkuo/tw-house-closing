@@ -1,0 +1,14 @@
+{
+  "shellVersion": "1.1.0-shell",
+  "slug": "tw-house-closing",
+  "defaultLang": "zh-TW",
+  "accent": "#345747",
+  "accentSoft": "#e4ebe5",
+  "hashes": {
+    "calc-shell.js": "b0179bcbbbf1a5904df55312889423a5b1330aedc36fe9255d317654d29b877f",
+    "sw.js": "9c3b8474cb59f877412bbe24fbdc4092a062c764b3f69c56a3d6c729a84ed953",
+    "site.js": "c0c5e2622facacd2aae13663e89ca417ae1c4f7cae2e2a89a4e659dca78e60c4",
+    "download.js": "8240a8d850b921e35e3f3bc194e2ef6eb4c3e7f79d4baa06467764a685955ec1",
+    "style.css": "e6b2a939c3e4b6f71d3feb5c8c35d3095db8620eca5a092078f69ed9ec0636c1"
+  }
+}
